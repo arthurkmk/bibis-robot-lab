@@ -167,7 +167,7 @@
         <div class="text-center sm:text-left flex-1">
           <h1 class="text-2xl sm:text-4xl font-bold text-[#3D344A]">Bibi's Robot Lab</h1>
           <p class="text-base sm:text-xl text-[#6E627D] font-semibold mt-1">
-            23 Brain Games! Go from <span class="text-[#52B788]">Easy</span> → <span class="text-[#4EA8DE]">Intermediate</span> → <span class="text-[#9B7EDE]">Advanced</span>!
+            24 Brain Games! Go from <span class="text-[#52B788]">Easy</span> → <span class="text-[#4EA8DE]">Intermediate</span> → <span class="text-[#9B7EDE]">Advanced</span>!
           </p>
         </div>
       </div>
@@ -199,7 +199,7 @@
 
       <!-- Category Filter Pills -->
       <div class="flex flex-wrap items-center justify-center gap-2 w-full">
-        <button onclick="filterGames('all')" id="filter-all" class="btn-bubbly btn-coral text-white font-bold px-4 py-2 rounded-full text-sm sm:text-base">All (23)</button>
+        <button onclick="filterGames('all')" id="filter-all" class="btn-bubbly btn-coral text-white font-bold px-4 py-2 rounded-full text-sm sm:text-base">All (24)</button>
         <button onclick="filterGames('logic')" id="filter-logic" class="btn-bubbly btn-white text-[#3D344A] font-bold px-4 py-2 rounded-full text-sm sm:text-base border-2 border-[#EFE6D5]">🧩 Logic</button>
         <button onclick="filterGames('math')" id="filter-math" class="btn-bubbly btn-white text-[#3D344A] font-bold px-4 py-2 rounded-full text-sm sm:text-base border-2 border-[#EFE6D5]">🔢 Math</button>
         <button onclick="filterGames('language')" id="filter-language" class="btn-bubbly btn-white text-[#3D344A] font-bold px-4 py-2 rounded-full text-sm sm:text-base border-2 border-[#EFE6D5]">📖 Language</button>
@@ -1062,7 +1062,8 @@
       { id: 'clock', title: 'Clock Time', icon: '⏰', cat: 'math', color: 'btn-mint text-white', desc: 'Tell the time!' },
       { id: 'scramble', title: 'Word Scramble', icon: '🧩', cat: 'language', color: 'btn-coral text-white', desc: 'Unscramble!' },
       { id: 'spotdiff', title: 'Spot Difference', icon: '🔍', cat: 'memory', color: 'btn-sunny text-[#3D344A]', desc: 'Find the imposter!' },
-      { id: 'numpat', title: 'Number Jump', icon: '🐸', cat: 'math', color: 'btn-sky text-white', desc: 'Skip counting!' }
+      { id: 'numpat', title: 'Number Jump', icon: '🐸', cat: 'math', color: 'btn-sky text-white', desc: 'Skip counting!' },
+      { id: 'detective', title: 'Story Detective', icon: '🕵️', cat: 'logic', color: 'btn-purple text-white', desc: 'Read & solve!' }
     ];
 
     let currentFilter = 'all';
@@ -1199,7 +1200,7 @@
         shape: runShape, add: runAdd, simon: runSimon, animal: runAnimal,
         compare: runCompare, mirror: runMirror, missing: runMissing, order: runOrder,
         shadow: runShadow, sub: runSub, colormix: runColorMix, clock: runClock,
-        scramble: runScramble, spotdiff: runSpotDiff, numpat: runNumPat
+        scramble: runScramble, spotdiff: runSpotDiff, numpat: runNumPat, detective: runDetective
       };
       runners[currentGame.id]();
     }
@@ -1797,6 +1798,64 @@
           ${opts.map(o => `<button onclick="window._npt(${o},${ans})" class="btn-bubbly btn-purple text-white text-3xl font-bold py-5 rounded-3xl">${o}</button>`).join('')}
         </div>`;
       window._npt = (o, a) => o === a ? handleWin(`Yes! ${a} is next!`) : handleWrong(`Count up by ${step}!`);
+    }
+
+    /* --- 24. STORY DETECTIVE (ENGLISH READING LOGIC) --- */
+    function runDetective() {
+      const bank = [
+        // Easy (10)
+        [
+          { s: 'Mom went to the market to buy fresh apples.', q: 'Where did Mom go?', ans: 'Market 🛒', opts: ['Market 🛒', 'School 🏫', 'Park 🌳'] },
+          { s: 'Leo put on his raincoat because it was raining.', q: 'Why did Leo wear a raincoat?', ans: 'It was raining 🌧️', opts: ['It was raining 🌧️', 'It was snowing ❄️', 'He was sleepy 😴'] },
+          { s: 'Mia fed her little brown puppy a bone.', q: 'What did Mia feed her puppy?', ans: 'A bone 🦴', opts: ['A bone 🦴', 'Ice cream 🍦', 'A banana 🍌'] },
+          { s: 'Dad drove his red car to the office.', q: 'What color is Dad’s car?', ans: 'Red ❤️', opts: ['Red ❤️', 'Blue 💙', 'Green 💚'] },
+          { s: 'The cat climbed up the tall green tree.', q: 'Where did the cat climb?', ans: 'A tree 🌳', opts: ['A tree 🌳', 'A bed 🛏️', 'A boat ⛵'] },
+          { s: 'Bibi baked three chocolate cupcakes for tea.', q: 'How many cupcakes did Bibi bake?', ans: 'Three 3️⃣', opts: ['Three 3️⃣', 'Five 5️⃣', 'One 1️⃣'] },
+          { s: 'Sam brushed his teeth before going to bed.', q: 'When did Sam brush his teeth?', ans: 'Before bed 🌙', opts: ['Before bed 🌙', 'At lunch 🥪', 'In the pool 🏊'] },
+          { s: 'The yellow duck swam across the quiet pond.', q: 'Where did the duck swim?', ans: 'Pond 🪷', opts: ['Pond 🪷', 'Desert 🏜️', 'Kitchen 🍳'] },
+          { s: 'Anna read a book about dinosaurs at the library.', q: 'What was Anna’s book about?', ans: 'Dinosaurs 🦖', opts: ['Dinosaurs 🦖', 'Robots 🤖', 'Cars 🚗'] },
+          { s: 'Tom kicked the soccer ball into the goal.', q: 'What sport was Tom playing?', ans: 'Soccer ⚽', opts: ['Soccer ⚽', 'Swimming 🏊', 'Chess ♟️'] }
+        ],
+        // Intermediate (10)
+        [
+          { s: 'Mom went to the market first, then stopped by the bakery for bread.', q: 'Where did Mom go FIRST?', ans: 'Market 🛒', opts: ['Market 🛒', 'Bakery 🥖', 'Bank 🏦', 'Park 🌳'] },
+          { s: 'Leo has 2 apples. Mia gives him 3 more, but he drops 1.', q: 'How many apples does Leo have now?', ans: '4 apples 🍎', opts: ['4 apples 🍎', '5 apples 🍎', '3 apples 🍎', '2 apples 🍎'] },
+          { s: 'The library is next to the park. The school is across from the library.', q: 'What is next to the park?', ans: 'Library 📚', opts: ['Library 📚', 'School 🏫', 'Hospital 🏥', 'Zoo 🦁'] },
+          { s: 'Sara wears glasses only when she reads. Right now she is reading.', q: 'Is Sara wearing glasses?', ans: 'Yes 👓', opts: ['Yes 👓', 'No 🚫', 'Only at night 🌙', 'Maybe 🤔'] },
+          { s: 'Ben is taller than Max. Max is taller than Lily.', q: 'Who is the shortest?', ans: 'Lily 👧', opts: ['Lily 👧', 'Max 👦', 'Ben 🧑', 'All same 📏'] },
+          { s: 'Mom packed sandwiches, juice, and a blanket in a basket.', q: 'Where are they probably going?', ans: 'A picnic 🧺', opts: ['A picnic 🧺', 'A dentist 🦷', 'Bedtime 🛏️', 'Swimming 🏊'] },
+          { s: 'The train leaves at 9:00. Tim arrives at 9:15.', q: 'Did Tim catch the train?', ans: 'No, he was late ⏰', opts: ['No, he was late ⏰', 'Yes, early! ✅', 'Yes, on time! 🚆', 'The train waited 🛑'] },
+          { s: 'Every Tuesday, Maya has piano class. Today is Tuesday.', q: 'What class does Maya have today?', ans: 'Piano 🎹', opts: ['Piano 🎹', 'Painting 🎨', 'Soccer ⚽', 'Dance 💃'] },
+          { s: 'If you mix blue paint and yellow paint, you get green.', q: 'What color do you get?', ans: 'Green 💚', opts: ['Green 💚', 'Purple 💜', 'Orange 🧡', 'Brown 🤎'] },
+          { s: 'The dog barked at the mailman, while the cat slept on the sofa.', q: 'Who was sleeping?', ans: 'The cat 🐱', opts: ['The cat 🐱', 'The dog 🐶', 'The mailman 📬', 'Nobody 🚫'] }
+        ],
+        // Advanced (10)
+        [
+          { s: 'Mom went to the market to buy milk, but it was closed. So she went to the mini-mart instead.', q: 'Where did Mom actually buy milk?', ans: 'Mini-mart 🏪', opts: ['Mini-mart 🏪', 'Market 🛒', 'Bakery 🥖', 'She didn’t 🚫'] },
+          { s: 'Alex, Bea, and Carl ran a race. Alex finished before Carl. Bea finished after Carl.', q: 'Who won 1st place?', ans: 'Alex 🥇', opts: ['Alex 🥇', 'Bea 🥈', 'Carl 🥉', 'Tie 🤝'] },
+          { s: 'All birds have feathers. A penguin is a bird, even though it cannot fly.', q: 'Does a penguin have feathers?', ans: 'Yes 🐧', opts: ['Yes 🐧', 'No 🚫', 'Only wings 🪽', 'Only in winter ❄️'] },
+          { s: 'Yesterday was Sunday. Tomorrow will be Tuesday.', q: 'What day is TODAY?', ans: 'Monday 📅', opts: ['Monday 📅', 'Sunday 📅', 'Tuesday 📅', 'Friday 📅'] },
+          { s: 'Maya put her blue key in the red box, and her gold key in the green box.', q: 'Which box has the blue key?', ans: 'Red box 🟥', opts: ['Red box 🟥', 'Green box 🟩', 'Blue box 🟦', 'Yellow box 🟨'] },
+          { s: 'If it rains, the grass gets wet. The grass is completely dry right now.', q: 'Is it raining right now?', ans: 'No ☀️', opts: ['No ☀️', 'Yes 🌧️', 'Maybe 🤔', 'It snowed ❄️'] },
+          { s: 'A farmer had 10 sheep. All but 4 ran away.', q: 'How many sheep are left?', ans: '4 sheep 🐑', opts: ['4 sheep 🐑', '6 sheep 🐑', '10 sheep 🐑', '0 sheep 🚫'] },
+          { s: 'Bibi is facing North. Bibi turns right once, then turns right again.', q: 'Which way is Bibi facing now?', ans: 'South ⬇️', opts: ['South ⬇️', 'North ⬆️', 'East ➡️', 'West ⬅️'] },
+          { s: 'Two mothers and two daughters went to the cafe, and only 3 people sat down.', q: 'How is that possible?', ans: 'Grandma, Mom, Daughter 👩‍👧‍👧', opts: ['Grandma, Mom, Daughter 👩‍👧‍👧', 'One left 🚪', 'Magic ✨', 'They stood 🧍'] },
+          { s: 'Tom’s birthday is 2 days after Wednesday.', q: 'What day is Tom’s birthday?', ans: 'Friday 🎉', opts: ['Friday 🎉', 'Thursday 🎂', 'Saturday 🎈', 'Tuesday 📅'] }
+        ]
+      ][currentDiff];
+
+      const item = bank[randInt(0, bank.length - 1)];
+      setMsg(item.q);
+      document.getElementById('game-stage').innerHTML = `
+        <div class="bg-white border-4 border-[#9B7EDE] rounded-3xl p-5 sm:p-6 w-full text-center shadow-sm">
+          <div class="text-4xl mb-2">🕵️‍♂️</div>
+          <p class="text-xl sm:text-2xl font-bold text-[#3D344A] leading-snug mb-3">"${item.s}"</p>
+          <div class="inline-block bg-[#FFF3CD] px-4 py-1.5 rounded-2xl font-bold text-lg text-[#3D344A]">${item.q}</div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 w-full">
+          ${shuffle(item.opts).map(o => `<button onclick="window._det('${o.replace(/'/g, "\\'")}','${item.ans.replace(/'/g, "\\'")}')" class="btn-bubbly btn-sky text-white text-xl font-bold py-4 px-4 rounded-2xl">${o}</button>`).join('')}
+        </div>`;
+      window._det = (o, a) => o === a ? handleWin(`Case solved! "${a}" is right!`) : handleWrong("Read the clue sentence again!");
     }
 
     /* ============================================================
