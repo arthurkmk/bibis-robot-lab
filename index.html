@@ -1,0 +1,1090 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Bibi's Robot Lab</title>
+  <!-- Tailwind CSS for responsive layout and utilities -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Playful rounded font for young kids -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* Base styling and joyful pastel theme */
+    :root {
+      --bg-cream: #FFFBF2;
+      --coral: #FF7E67;
+      --coral-dark: #E05A43;
+      --sunny: #FFD166;
+      --sunny-dark: #E5B038;
+      --sky: #4EA8DE;
+      --sky-dark: #2E86BC;
+      --mint: #52B788;
+      --mint-dark: #389468;
+      --purple: #9B7EDE;
+      --purple-dark: #7A5CC0;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    body {
+      font-family: 'Fredoka', ui-rounded, 'Hiragino Maru Gothic ProN', Quicksand, Comfortaa, Manjari, 'Arial Rounded MT', Calibri, source-sans-pro, sans-serif;
+      background-color: var(--bg-cream);
+      background-image: radial-gradient(#FFE8C2 2px, transparent 2px);
+      background-size: 28px 28px;
+      color: #3D344A;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* Bubbly 3D Buttons for little fingers */
+    .btn-bubbly {
+      transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
+      cursor: pointer;
+    }
+    .btn-bubbly:active {
+      transform: translateY(5px) scale(0.97);
+    }
+
+    .btn-coral {
+      background-color: var(--coral);
+      box-shadow: 0 7px 0 var(--coral-dark), 0 10px 20px rgba(255, 126, 103, 0.25);
+    }
+    .btn-coral:active {
+      box-shadow: 0 2px 0 var(--coral-dark);
+    }
+
+    .btn-sunny {
+      background-color: var(--sunny);
+      box-shadow: 0 7px 0 var(--sunny-dark), 0 10px 20px rgba(255, 209, 102, 0.3);
+    }
+    .btn-sunny:active {
+      box-shadow: 0 2px 0 var(--sunny-dark);
+    }
+
+    .btn-sky {
+      background-color: var(--sky);
+      box-shadow: 0 7px 0 var(--sky-dark), 0 10px 20px rgba(78, 168, 222, 0.25);
+    }
+    .btn-sky:active {
+      box-shadow: 0 2px 0 var(--sky-dark);
+    }
+
+    .btn-mint {
+      background-color: var(--mint);
+      box-shadow: 0 7px 0 var(--mint-dark), 0 10px 20px rgba(82, 183, 136, 0.25);
+    }
+    .btn-mint:active {
+      box-shadow: 0 2px 0 var(--mint-dark);
+    }
+
+    .btn-purple {
+      background-color: var(--purple);
+      box-shadow: 0 7px 0 var(--purple-dark), 0 10px 20px rgba(155, 126, 222, 0.25);
+    }
+    .btn-purple:active {
+      box-shadow: 0 2px 0 var(--purple-dark);
+    }
+
+    .btn-white {
+      background-color: #FFFFFF;
+      box-shadow: 0 6px 0 #E2D9C8, 0 8px 16px rgba(61, 52, 74, 0.08);
+    }
+    .btn-white:active {
+      box-shadow: 0 2px 0 #E2D9C8;
+    }
+
+    /* Bibi Animations */
+    @keyframes bibiBounce {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    @keyframes bibiWave {
+      0%, 100% { transform: rotate(0deg); }
+      25% { transform: rotate(-22deg); }
+      75% { transform: rotate(15deg); }
+    }
+    @keyframes bibiBlink {
+      0%, 90%, 100% { transform: scaleY(1); }
+      95% { transform: scaleY(0.1); }
+    }
+    @keyframes bibiWobble {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-14deg) scale(1.06); }
+      40% { transform: rotate(14deg) scale(1.06); }
+      60% { transform: rotate(-10deg) scale(1.04); }
+      80% { transform: rotate(10deg) scale(1.04); }
+    }
+    @keyframes bibiJump {
+      0%, 100% { transform: translateY(0) scale(1); }
+      40% { transform: translateY(-20px) scale(1.1); }
+      60% { transform: translateY(-16px) scale(1.08); }
+    }
+    @keyframes popIn {
+      0% { transform: scale(0.4); opacity: 0; }
+      70% { transform: scale(1.12); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+    @keyframes gentleWiggle {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px) rotate(-4deg); }
+      75% { transform: translateX(8px) rotate(4deg); }
+    }
+
+    .animate-bibi-idle {
+      animation: bibiBounce 2.2s ease-in-out infinite;
+    }
+    .animate-bibi-wave {
+      transform-origin: 85% 55%;
+      animation: bibiWave 1.4s ease-in-out infinite;
+    }
+    .animate-bibi-eye {
+      transform-origin: center;
+      animation: bibiBlink 3.6s infinite;
+    }
+    .animate-bibi-wobble {
+      animation: bibiWobble 0.65s ease-in-out 2;
+    }
+    .animate-bibi-jump {
+      animation: bibiJump 0.6s ease-in-out 2;
+    }
+    .animate-pop-in {
+      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .animate-wiggle {
+      animation: gentleWiggle 0.4s ease-in-out;
+    }
+
+    /* Confetti Canvas */
+    #confetti-canvas {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    /* Chart stack highlight */
+    .winner-glow {
+      box-shadow: 0 0 0 6px #FFD166, 0 0 28px rgba(255, 209, 102, 0.9);
+      transform: scale(1.04);
+      transition: all 0.3s ease;
+    }
+  </style>
+</head>
+<body class="flex flex-col min-h-screen">
+
+  <!-- Confetti Canvas Overlay -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- Top Navigation Bar -->
+  <header class="w-full max-w-4xl mx-auto px-4 pt-4 pb-2 flex items-center justify-between z-20">
+    <!-- Home Button (Hidden on Home Screen) -->
+    <button id="btn-home" onclick="goHome()" class="hidden btn-bubbly btn-white text-[#3D344A] font-bold text-xl sm:text-2xl px-5 py-3 rounded-3xl flex items-center gap-2 border-2 border-[#EFE6D5]" aria-label="Go Home">
+      <span class="text-2xl sm:text-3xl">🏠</span>
+      <span>Home</span>
+    </button>
+    <div id="home-spacer" class="w-10"></div>
+
+    <!-- Sound & Voice Toggle -->
+    <button id="btn-sound" onclick="toggleSound()" class="btn-bubbly btn-white text-[#3D344A] font-bold text-lg sm:text-xl px-4 py-3 rounded-3xl flex items-center gap-2 border-2 border-[#EFE6D5]" aria-label="Toggle Sound and Voice">
+      <span id="sound-icon" class="text-2xl">🔊</span>
+      <span id="sound-label" class="hidden sm:inline">Sound On</span>
+    </button>
+  </header>
+
+  <!-- Main App Container -->
+  <main class="flex-1 w-full max-w-4xl mx-auto px-4 pb-8 flex flex-col items-center justify-center">
+
+    <!-- ==================== HOME SCREEN ==================== -->
+    <section id="screen-home" class="w-full flex flex-col items-center text-center gap-6">
+      <!-- Bibi Mascot & Greeting -->
+      <div class="flex flex-col items-center gap-2">
+        <div id="home-bibi-wrap" onclick="bibiSayHello()" class="cursor-pointer transition-transform hover:scale-105" title="Tap Bibi!">
+          <!-- Bibi SVG injected by JS -->
+        </div>
+        <div class="bg-white border-4 border-[#FFE4B5] rounded-3xl px-6 py-3 shadow-md max-w-md">
+          <h1 class="text-3xl sm:text-4xl font-bold text-[#3D344A] tracking-wide">
+            Bibi's Robot Lab
+          </h1>
+          <p class="text-xl sm:text-2xl text-[#6E627D] font-semibold mt-1">
+            Hi! Let's play with Bibi! 👋
+          </p>
+        </div>
+      </div>
+
+      <!-- 3 Giant Game Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 w-full mt-2">
+        <!-- Card 1: Sort & Stack -->
+        <button onclick="startSortGame()" class="btn-bubbly btn-coral text-white rounded-[2rem] p-6 flex flex-col items-center justify-center gap-3 min-h-[170px] sm:min-h-[210px]">
+          <div class="text-6xl sm:text-7xl drop-shadow-sm">🍓</div>
+          <div class="text-2xl sm:text-3xl font-bold leading-tight">Sort &amp; Stack</div>
+          <div class="bg-white/25 px-3 py-1 rounded-full text-sm sm:text-base font-semibold">Make a Chart!</div>
+        </button>
+
+        <!-- Card 2: Silly Story -->
+        <button onclick="startStoryGame()" class="btn-bubbly btn-sunny text-[#3D344A] rounded-[2rem] p-6 flex flex-col items-center justify-center gap-3 min-h-[170px] sm:min-h-[210px]">
+          <div class="text-6xl sm:text-7xl drop-shadow-sm">📖</div>
+          <div class="text-2xl sm:text-3xl font-bold leading-tight">Silly Story</div>
+          <div class="bg-white/45 px-3 py-1 rounded-full text-sm sm:text-base font-semibold">Guess the Word!</div>
+        </button>
+
+        <!-- Card 3: Guide Bibi -->
+        <button onclick="startGridGame()" class="btn-bubbly btn-sky text-white rounded-[2rem] p-6 flex flex-col items-center justify-center gap-3 min-h-[170px] sm:min-h-[210px]">
+          <div class="text-6xl sm:text-7xl drop-shadow-sm">🤖</div>
+          <div class="text-2xl sm:text-3xl font-bold leading-tight">Guide Bibi</div>
+          <div class="bg-white/25 px-3 py-1 rounded-full text-sm sm:text-base font-semibold">Get the Cupcake!</div>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== GAME 1: SORT & STACK ==================== -->
+    <section id="screen-sort" class="hidden w-full flex flex-col items-center gap-4">
+      <!-- Bibi & Speech Bubble -->
+      <div class="flex items-center justify-center gap-4 w-full max-w-2xl">
+        <div id="sort-bibi-wrap" class="w-20 h-20 sm:w-24 sm:h-24 shrink-0"></div>
+        <div id="sort-message" class="bg-white border-4 border-[#FFE4B5] rounded-3xl px-5 py-3 text-xl sm:text-2xl font-bold text-[#3D344A] shadow-sm flex-1 text-center">
+          Put the snack in its basket!
+        </div>
+      </div>
+
+      <!-- Current Fruit Stage OR Celebration Button -->
+      <div id="sort-stage" class="h-32 sm:h-36 flex flex-col items-center justify-center">
+        <div id="sort-current-item" class="text-7xl sm:text-8xl drop-shadow-md animate-pop-in">🍓</div>
+        <div id="sort-progress" class="text-base sm:text-lg font-bold text-[#8A7D9B] mt-1">1 of 8</div>
+      </div>
+
+      <div id="sort-win-controls" class="hidden h-32 sm:h-36 flex flex-col items-center justify-center gap-2">
+        <button onclick="startSortGame()" class="btn-bubbly btn-mint text-white text-2xl sm:text-3xl font-bold px-8 py-4 rounded-3xl flex items-center gap-3">
+          <span>🔄</span> Play Again!
+        </button>
+      </div>
+
+      <!-- 3 Bar Chart Columns & Baskets -->
+      <div class="grid grid-cols-3 gap-3 sm:gap-6 w-full max-w-2xl items-end mt-2">
+        <!-- Red Column -->
+        <div class="flex flex-col items-center gap-2">
+          <div id="col-red" class="w-full min-h-[160px] sm:min-h-[200px] bg-white/80 border-4 border-[#FFAD9F] rounded-3xl p-2 flex flex-col-reverse items-center justify-start gap-1">
+            <!-- Stacked strawberries appear here -->
+          </div>
+          <button id="basket-red" onclick="handleBasketTap('red')" class="btn-bubbly btn-coral w-full py-4 sm:py-5 rounded-3xl text-white flex flex-col items-center justify-center gap-1">
+            <span class="text-3xl sm:text-4xl">🍓</span>
+            <span class="text-lg sm:text-xl font-bold">Red</span>
+          </button>
+        </div>
+
+        <!-- Yellow Column -->
+        <div class="flex flex-col items-center gap-2">
+          <div id="col-yellow" class="w-full min-h-[160px] sm:min-h-[200px] bg-white/80 border-4 border-[#FFE299] rounded-3xl p-2 flex flex-col-reverse items-center justify-start gap-1">
+            <!-- Stacked bananas appear here -->
+          </div>
+          <button id="basket-yellow" onclick="handleBasketTap('yellow')" class="btn-bubbly btn-sunny w-full py-4 sm:py-5 rounded-3xl text-[#3D344A] flex flex-col items-center justify-center gap-1">
+            <span class="text-3xl sm:text-4xl">🍌</span>
+            <span class="text-lg sm:text-xl font-bold">Yellow</span>
+          </button>
+        </div>
+
+        <!-- Blue Column -->
+        <div class="flex flex-col items-center gap-2">
+          <div id="col-blue" class="w-full min-h-[160px] sm:min-h-[200px] bg-white/80 border-4 border-[#A2D2FF] rounded-3xl p-2 flex flex-col-reverse items-center justify-start gap-1">
+            <!-- Stacked blueberries appear here -->
+          </div>
+          <button id="basket-blue" onclick="handleBasketTap('blue')" class="btn-bubbly btn-sky w-full py-4 sm:py-5 rounded-3xl text-white flex flex-col items-center justify-center gap-1">
+            <span class="text-3xl sm:text-4xl">🫐</span>
+            <span class="text-lg sm:text-xl font-bold">Blue</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== GAME 2: SILLY STORY ==================== -->
+    <section id="screen-story" class="hidden w-full flex flex-col items-center gap-5">
+      <!-- Bibi & Reaction -->
+      <div class="flex items-center justify-center gap-4 w-full max-w-2xl">
+        <div id="story-bibi-wrap" class="w-20 h-20 sm:w-24 sm:h-24 shrink-0"></div>
+        <div id="story-reaction" class="bg-white border-4 border-[#FFE4B5] rounded-3xl px-5 py-3 text-xl sm:text-2xl font-bold text-[#3D344A] shadow-sm flex-1 text-center">
+          What word comes next?
+        </div>
+      </div>
+
+      <!-- Story Card -->
+      <div class="w-full max-w-2xl bg-white border-4 border-[#FFD166] rounded-[2rem] p-6 sm:p-8 shadow-md flex flex-col items-center text-center gap-4">
+        <div id="story-emoji-scene" class="text-6xl sm:text-7xl flex items-center justify-center gap-4">
+          🐶
+        </div>
+        <p id="story-sentence" class="text-2xl sm:text-4xl font-bold text-[#3D344A] leading-snug">
+          The little puppy jumped over the <span class="inline-block border-b-4 border-dashed border-[#FF7E67] px-4 text-[#FF7E67]">___</span>
+        </p>
+      </div>
+
+      <!-- 3 Word Choices -->
+      <div id="story-choices" class="grid grid-cols-3 gap-3 sm:gap-5 w-full max-w-2xl">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Next Story Button -->
+      <div id="story-next-wrap" class="hidden mt-1">
+        <button id="btn-next-story" onclick="nextStory()" class="btn-bubbly btn-mint text-white text-2xl sm:text-3xl font-bold px-8 py-4 rounded-3xl flex items-center gap-3">
+          <span>Next Story</span> <span>➡️</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== GAME 3: GUIDE BIBI ==================== -->
+    <section id="screen-grid" class="hidden w-full flex flex-col items-center gap-4">
+      <!-- Bibi & Message -->
+      <div class="flex items-center justify-center gap-3 w-full max-w-2xl">
+        <div id="grid-bibi-wrap" class="w-16 h-16 sm:w-20 sm:h-20 shrink-0"></div>
+        <div id="grid-message" class="bg-white border-4 border-[#A2D2FF] rounded-3xl px-4 py-2.5 text-lg sm:text-2xl font-bold text-[#3D344A] shadow-sm flex-1 text-center">
+          Level 1: Tap arrows to get the cupcake! 🧁
+        </div>
+      </div>
+
+      <!-- 4x4 Grid Board -->
+      <div id="grid-board" class="grid grid-cols-4 gap-2 sm:gap-3 bg-[#E3F2FD] p-3 sm:p-4 rounded-[2rem] border-4 border-[#90CAF9] shadow-md w-full max-w-[340px] sm:max-w-[380px] aspect-square">
+        <!-- 16 tiles generated by JS -->
+      </div>
+
+      <!-- Bibi's Plan Tray -->
+      <div class="w-full max-w-xl bg-white border-4 border-[#E2D9C8] rounded-3xl px-4 py-3 flex flex-col items-center gap-2">
+        <div class="text-sm sm:text-base font-bold text-[#8A7D9B] uppercase tracking-wider">Bibi's Plan</div>
+        <div id="plan-tray" class="flex flex-wrap items-center justify-center gap-2 min-h-[48px]">
+          <span class="text-[#B8AEC5] text-lg font-semibold">Tap arrows below!</span>
+        </div>
+      </div>
+
+      <!-- Controls: 4 Arrows + GO + Clear -->
+      <div id="grid-controls" class="flex flex-col items-center gap-3 w-full max-w-xl">
+        <!-- Arrow Row -->
+        <div class="grid grid-cols-4 gap-3 w-full max-w-md">
+          <button onclick="addStep('up')" class="btn-bubbly btn-sky text-white text-3xl sm:text-4xl py-3 sm:py-4 rounded-3xl" aria-label="Up">⬆️</button>
+          <button onclick="addStep('down')" class="btn-bubbly btn-sky text-white text-3xl sm:text-4xl py-3 sm:py-4 rounded-3xl" aria-label="Down">⬇️</button>
+          <button onclick="addStep('left')" class="btn-bubbly btn-sky text-white text-3xl sm:text-4xl py-3 sm:py-4 rounded-3xl" aria-label="Left">⬅️</button>
+          <button onclick="addStep('right')" class="btn-bubbly btn-sky text-white text-3xl sm:text-4xl py-3 sm:py-4 rounded-3xl" aria-label="Right">➡️</button>
+        </div>
+
+        <!-- GO & Clear Row -->
+        <div class="flex items-center justify-center gap-4 w-full max-w-md">
+          <button id="btn-grid-go" onclick="runBibiPlan()" class="btn-bubbly btn-mint text-white text-2xl sm:text-3xl font-bold px-8 py-4 rounded-3xl flex-1 flex items-center justify-center gap-2">
+            <span>GO!</span> <span>▶️</span>
+          </button>
+          <button id="btn-grid-clear" onclick="clearPlan()" class="btn-bubbly btn-coral text-white text-xl sm:text-2xl font-bold px-6 py-4 rounded-3xl flex items-center justify-center gap-2">
+            <span>Clear</span> <span>🔄</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Level Win Button -->
+      <div id="grid-next-wrap" class="hidden mt-1">
+        <button id="btn-next-level" onclick="nextGridLevel()" class="btn-bubbly btn-sunny text-[#3D344A] text-2xl sm:text-3xl font-bold px-8 py-4 rounded-3xl flex items-center gap-3">
+          <span>Next Level</span> <span>➡️</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    /* ============================================================
+       1. SOUND EFFECTS (Web Audio API) & VOICE (SpeechSynthesis)
+       ============================================================ */
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+      return audioCtx;
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
+      document.getElementById('sound-label').textContent = soundEnabled ? 'Sound On' : 'Sound Off';
+      if (!soundEnabled && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      } else if (soundEnabled) {
+        playPop();
+      }
+    }
+
+    // Speak text gently using Web Speech API
+    function speak(text) {
+      if (!soundEnabled || !('speechSynthesis' in window)) return;
+      try {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.rate = 0.95;
+        utter.pitch = 1.25; // Friendly, cheerful pitch
+        utter.volume = 1.0;
+        window.speechSynthesis.speak(utter);
+      } catch (e) {
+        // Ignore speech errors on unsupported browsers
+      }
+    }
+
+    // Soft bubbly pop sound
+    function playPop(freq = 520) {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'sine';
+      osc.frequency.setValueAtTime(freq, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(freq * 1.4, ctx.currentTime + 0.09);
+      gain.gain.setValueAtTime(0.18, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.13);
+    }
+
+    // Gentle silly boing (never harsh!)
+    function playBoing() {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const osc = ctx.createOscillator();
+      const gain = ctx.createGain();
+      osc.type = 'triangle';
+      osc.frequency.setValueAtTime(280, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(190, ctx.currentTime + 0.18);
+      gain.gain.setValueAtTime(0.2, ctx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start();
+      osc.stop(ctx.currentTime + 0.23);
+    }
+
+    // Cheerful celebration melody
+    function playCelebrate() {
+      if (!soundEnabled) return;
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+      const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
+      notes.forEach((freq, i) => {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        const start = ctx.currentTime + i * 0.11;
+        osc.frequency.setValueAtTime(freq, start);
+        gain.gain.setValueAtTime(0.18, start);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.28);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(start);
+        osc.stop(start + 0.3);
+      });
+    }
+
+    /* ============================================================
+       2. BIBI THE ROBOT SVG GENERATOR & ANIMATIONS
+       ============================================================ */
+    function getBibiSVG(sizeClass = 'w-32 h-32', waving = false) {
+      return `
+        <svg viewBox="0 0 140 140" class="${sizeClass} animate-bibi-idle drop-shadow-md" xmlns="http://www.w3.org/2000/svg">
+          <!-- Antenna -->
+          <line x1="70" y1="26" x2="70" y2="12" stroke="#5C5470" stroke-width="5" stroke-linecap="round"/>
+          <circle cx="70" cy="10" r="8" fill="#FFD166" stroke="#5C5470" stroke-width="3"/>
+          <!-- Left Arm -->
+          <path d="M 28 84 Q 12 90 16 106" fill="none" stroke="#4EA8DE" stroke-width="11" stroke-linecap="round"/>
+          <!-- Right Arm (Waving on Home Screen) -->
+          <g class="${waving ? 'animate-bibi-wave' : ''}">
+            <path d="M 112 84 Q 128 72 124 56" fill="none" stroke="#4EA8DE" stroke-width="11" stroke-linecap="round"/>
+          </g>
+          <!-- Feet -->
+          <rect x="44" y="114" width="18" height="14" rx="7" fill="#FF7E67" stroke="#5C5470" stroke-width="3"/>
+          <rect x="78" y="114" width="18" height="14" rx="7" fill="#FF7E67" stroke="#5C5470" stroke-width="3"/>
+          <!-- Body -->
+          <rect x="34" y="76" width="72" height="44" rx="20" fill="#52B788" stroke="#5C5470" stroke-width="4"/>
+          <!-- Heart on Belly -->
+          <path d="M70 105 C70 105 56 96 56 89 C56 85 60 82 64 84 C67 85 70 89 70 89 C70 89 73 85 76 84 C80 82 84 85 84 89 C84 96 70 105 70 105 Z" fill="#FF7E67"/>
+          <!-- Head -->
+          <rect x="28" y="24" width="84" height="60" rx="26" fill="#4EA8DE" stroke="#5C5470" stroke-width="4"/>
+          <!-- Face Screen -->
+          <rect x="38" y="34" width="64" height="40" rx="16" fill="#FFFBF2"/>
+          <!-- Eyes -->
+          <g class="animate-bibi-eye">
+            <circle cx="55" cy="52" r="6.5" fill="#3D344A"/>
+            <circle cx="57" cy="49.5" r="2.2" fill="#FFFFFF"/>
+            <circle cx="85" cy="52" r="6.5" fill="#3D344A"/>
+            <circle cx="87" cy="49.5" r="2.2" fill="#FFFFFF"/>
+          </g>
+          <!-- Rosy Cheeks -->
+          <circle cx="46" cy="60" r="4.5" fill="#FFAD9F" opacity="0.8"/>
+          <circle cx="94" cy="60" r="4.5" fill="#FFAD9F" opacity="0.8"/>
+          <!-- Happy Smile -->
+          <path d="M 61 60 Q 70 69 79 60" fill="none" stroke="#3D344A" stroke-width="3.5" stroke-linecap="round"/>
+        </svg>
+      `;
+    }
+
+    function animateBibi(wrapperId, animClass) {
+      const el = document.getElementById(wrapperId);
+      if (!el) return;
+      el.classList.remove('animate-bibi-wobble', 'animate-bibi-jump');
+      void el.offsetWidth; // trigger reflow
+      el.classList.add(animClass);
+      setTimeout(() => el.classList.remove(animClass), 1300);
+    }
+
+    function bibiSayHello() {
+      playPop(600);
+      animateBibi('home-bibi-wrap', 'animate-bibi-jump');
+      speak("Hi! I'm Bibi! Pick a game to play!");
+    }
+
+    /* ============================================================
+       3. CONFETTI CELEBRATION ENGINE
+       ============================================================ */
+    const confettiCanvas = document.getElementById('confetti-canvas');
+    const confettiCtx = confettiCanvas.getContext('2d');
+    let confettiParticles = [];
+    let confettiAnimId = null;
+
+    function resizeConfetti() {
+      confettiCanvas.width = window.innerWidth;
+      confettiCanvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeConfetti);
+    resizeConfetti();
+
+    function launchConfetti() {
+      const colors = ['#FF7E67', '#FFD166', '#4EA8DE', '#52B788', '#9B7EDE'];
+      confettiParticles = [];
+      for (let i = 0; i < 85; i++) {
+        confettiParticles.push({
+          x: window.innerWidth / 2 + (Math.random() - 0.5) * 200,
+          y: window.innerHeight / 2 - 60,
+          vx: (Math.random() - 0.5) * 14,
+          vy: (Math.random() - 0.85) * 16,
+          size: Math.random() * 10 + 7,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * 360,
+          vrot: (Math.random() - 0.5) * 12,
+          life: 100 + Math.random() * 40
+        });
+      }
+      if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
+      updateConfetti();
+    }
+
+    function updateConfetti() {
+      confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      let alive = false;
+      for (const p of confettiParticles) {
+        if (p.life > 0) {
+          alive = true;
+          p.x += p.vx;
+          p.y += p.vy;
+          p.vy += 0.35; // gravity
+          p.rot += p.vrot;
+          p.life--;
+          confettiCtx.save();
+          confettiCtx.translate(p.x, p.y);
+          confettiCtx.rotate((p.rot * Math.PI) / 180);
+          confettiCtx.fillStyle = p.color;
+          confettiCtx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.65);
+          confettiCtx.restore();
+        }
+      }
+      if (alive) {
+        confettiAnimId = requestAnimationFrame(updateConfetti);
+      } else {
+        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+      }
+    }
+
+    /* ============================================================
+       4. NAVIGATION
+       ============================================================ */
+    const screens = ['screen-home', 'screen-sort', 'screen-story', 'screen-grid'];
+
+    function showScreen(screenId) {
+      screens.forEach(id => {
+        document.getElementById(id).classList.toggle('hidden', id !== screenId);
+      });
+      const isHome = screenId === 'screen-home';
+      document.getElementById('btn-home').classList.toggle('hidden', isHome);
+      document.getElementById('home-spacer').classList.toggle('hidden', !isHome);
+    }
+
+    function goHome() {
+      playPop(440);
+      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      showScreen('screen-home');
+    }
+
+    /* ============================================================
+       5. MINI-GAME 1: SORT & STACK (DATA SCIENCE)
+       ============================================================ */
+    const FRUITS = [
+      { color: 'red', emoji: '🍓', name: 'strawberry' },
+      { color: 'yellow', emoji: '🍌', name: 'banana' },
+      { color: 'blue', emoji: '🫐', name: 'blueberry' }
+    ];
+    let sortQueue = [];
+    let sortIndex = 0;
+    let sortCounts = { red: 0, yellow: 0, blue: 0 };
+    let sortDone = false;
+
+    function startSortGame() {
+      playPop(550);
+      showScreen('screen-sort');
+      document.getElementById('sort-bibi-wrap').innerHTML = getBibiSVG('w-full h-full');
+
+      // Generate 8 random fruits (ensure at least 1 of each for a fun chart)
+      sortQueue = [FRUITS[0], FRUITS[1], FRUITS[2]];
+      for (let i = 0; i < 5; i++) {
+        sortQueue.push(FRUITS[Math.floor(Math.random() * FRUITS.length)]);
+      }
+      // Shuffle queue
+      sortQueue.sort(() => Math.random() - 0.5);
+
+      sortIndex = 0;
+      sortCounts = { red: 0, yellow: 0, blue: 0 };
+      sortDone = false;
+
+      // Reset columns
+      ['red', 'yellow', 'blue'].forEach(c => {
+        const col = document.getElementById(`col-${c}`);
+        col.innerHTML = '';
+        col.classList.remove('winner-glow');
+      });
+
+      document.getElementById('sort-stage').classList.remove('hidden');
+      document.getElementById('sort-win-controls').classList.add('hidden');
+      showCurrentFruit();
+      speak("Let's sort the snacks! Tap the matching color basket!");
+    }
+
+    function showCurrentFruit() {
+      const item = sortQueue[sortIndex];
+      const el = document.getElementById('sort-current-item');
+      el.textContent = item.emoji;
+      el.classList.remove('animate-pop-in');
+      void el.offsetWidth;
+      el.classList.add('animate-pop-in');
+      document.getElementById('sort-progress').textContent = `${sortIndex + 1} of ${sortQueue.length}`;
+      document.getElementById('sort-message').textContent = `Where does the ${item.name} go?`;
+    }
+
+    function handleBasketTap(color) {
+      if (sortDone) return;
+      const current = sortQueue[sortIndex];
+
+      if (color === current.color) {
+        // Correct!
+        playPop(640 + sortCounts[color] * 50);
+        sortCounts[color]++;
+        const col = document.getElementById(`col-${color}`);
+        const chip = document.createElement('div');
+        chip.className = 'text-3xl sm:text-4xl animate-pop-in leading-none';
+        chip.textContent = current.emoji;
+        col.appendChild(chip);
+
+        animateBibi('sort-bibi-wrap', 'animate-bibi-jump');
+        sortIndex++;
+
+        if (sortIndex >= sortQueue.length) {
+          finishSortGame();
+        } else {
+          showCurrentFruit();
+        }
+      } else {
+        // Gentle encouragement
+        playBoing();
+        const basket = document.getElementById(`basket-${color}`);
+        basket.classList.remove('animate-wiggle');
+        void basket.offsetWidth;
+        basket.classList.add('animate-wiggle');
+        const msg = `Try the ${current.color} basket!`;
+        document.getElementById('sort-message').textContent = msg;
+        speak(msg);
+      }
+    }
+
+    function finishSortGame() {
+      sortDone = true;
+      playCelebrate();
+      launchConfetti();
+
+      // Find which color(s) have the most
+      const maxVal = Math.max(sortCounts.red, sortCounts.yellow, sortCounts.blue);
+      const winners = [];
+      ['red', 'yellow', 'blue'].forEach(c => {
+        if (sortCounts[c] === maxVal) {
+          document.getElementById(`col-${c}`).classList.add('winner-glow');
+          winners.push(c);
+        }
+      });
+
+      const winText = winners.length === 1
+        ? `Yay! You made a chart! ${winners[0].toUpperCase()} has the most!`
+        : `Yay! You made a chart! It's a tie at the top!`;
+
+      document.getElementById('sort-message').textContent = winText;
+      document.getElementById('sort-stage').classList.add('hidden');
+      document.getElementById('sort-win-controls').classList.remove('hidden');
+      speak(winText);
+    }
+
+    /* ============================================================
+       6. MINI-GAME 2: SILLY STORY (LLM / NEXT-WORD PREDICTION)
+       ============================================================ */
+    const STORIES = [
+      {
+        scene: '🐶',
+        prefix: 'The little puppy jumped over the',
+        choices: [
+          { word: 'Log', emoji: '🪵', silly: false },
+          { word: 'Bed', emoji: '🛏️', silly: false },
+          { word: 'Spaceship', emoji: '🛸', silly: true }
+        ]
+      },
+      {
+        scene: '🐒',
+        prefix: 'The hungry monkey ate a big',
+        choices: [
+          { word: 'Banana', emoji: '🍌', silly: false },
+          { word: 'Apple', emoji: '🍎', silly: false },
+          { word: 'Shoe', emoji: '👟', silly: true }
+        ]
+      },
+      {
+        scene: '🐠',
+        prefix: 'The tiny fish swam in the',
+        choices: [
+          { word: 'Ocean', emoji: '🌊', silly: false },
+          { word: 'Bathtub', emoji: '🛁', silly: false },
+          { word: 'Cloud', emoji: '☁️', silly: true }
+        ]
+      },
+      {
+        scene: '🐱',
+        prefix: 'The sleepy cat took a nap on the',
+        choices: [
+          { word: 'Sofa', emoji: '🛋️', silly: false },
+          { word: 'Basket', emoji: '🧺', silly: false },
+          { word: 'Guitar', emoji: '🎸', silly: true }
+        ]
+      },
+      {
+        scene: '🦆',
+        prefix: 'The happy duck splashed in the',
+        choices: [
+          { word: 'Puddle', emoji: '💧', silly: false },
+          { word: 'Pool', emoji: '🏊', silly: false },
+          { word: 'Cake', emoji: '🎂', silly: true }
+        ]
+      }
+    ];
+
+    let storyIdx = 0;
+
+    function startStoryGame() {
+      playPop(550);
+      showScreen('screen-story');
+      document.getElementById('story-bibi-wrap').innerHTML = getBibiSVG('w-full h-full');
+      storyIdx = 0;
+      loadStory();
+    }
+
+    function loadStory() {
+      const s = STORIES[storyIdx];
+      document.getElementById('story-emoji-scene').innerHTML = `<span>${s.scene}</span>`;
+      document.getElementById('story-sentence').innerHTML =
+        `${s.prefix} <span class="inline-block border-b-4 border-dashed border-[#FF7E67] px-4 text-[#FF7E67]">___</span>`;
+      document.getElementById('story-reaction').textContent = 'What word comes next?';
+      document.getElementById('story-next-wrap').classList.add('hidden');
+
+      const choicesWrap = document.getElementById('story-choices');
+      choicesWrap.innerHTML = '';
+      const btnStyles = ['btn-sky text-white', 'btn-mint text-white', 'btn-purple text-white'];
+
+      s.choices.forEach((c, idx) => {
+        const btn = document.createElement('button');
+        btn.className = `btn-bubbly ${btnStyles[idx]} rounded-3xl p-4 sm:p-5 flex flex-col items-center justify-center gap-2`;
+        btn.innerHTML = `
+          <span class="text-4xl sm:text-5xl">${c.emoji}</span>
+          <span class="text-xl sm:text-2xl font-bold">${c.word}</span>
+        `;
+        btn.onclick = () => pickStoryWord(c);
+        choicesWrap.appendChild(btn);
+      });
+
+      speak(`${s.prefix}... what comes next?`);
+    }
+
+    function pickStoryWord(choice) {
+      const s = STORIES[storyIdx];
+      document.getElementById('story-emoji-scene').innerHTML =
+        `<span>${s.scene}</span> <span class="text-4xl">✨</span> <span class="animate-pop-in">${choice.emoji}</span>`;
+
+      document.getElementById('story-sentence').innerHTML =
+        `${s.prefix} <span class="text-[#FF7E67] underline decoration-wavy">${choice.word}!</span>`;
+
+      const fullSentence = `${s.prefix} ${choice.word}!`;
+
+      if (choice.silly) {
+        playBoing();
+        animateBibi('story-bibi-wrap', 'animate-bibi-wobble');
+        document.getElementById('story-reaction').textContent = "Haha! That's a silly robot guess! 🤖😂";
+        speak(`${fullSentence} Haha! That's a silly robot guess!`);
+      } else {
+        playPop(700);
+        animateBibi('story-bibi-wrap', 'animate-bibi-jump');
+        document.getElementById('story-reaction').textContent = "Great guess! That makes sense! 🌟";
+        speak(`${fullSentence} Great guess!`);
+      }
+
+      const nextBtn = document.getElementById('btn-next-story');
+      if (storyIdx === STORIES.length - 1) {
+        nextBtn.innerHTML = `<span>Play Again</span> <span>🔄</span>`;
+      } else {
+        nextBtn.innerHTML = `<span>Next Story</span> <span>➡️</span>`;
+      }
+      document.getElementById('story-next-wrap').classList.remove('hidden');
+    }
+
+    function nextStory() {
+      playPop(520);
+      storyIdx = (storyIdx + 1) % STORIES.length;
+      loadStory();
+    }
+
+    /* ============================================================
+       7. MINI-GAME 3: GUIDE BIBI (BUILDING AI / ALGORITHMS)
+       ============================================================ */
+    const GRID_LEVELS = [
+      {
+        title: 'Level 1',
+        start: { r: 2, c: 0 },
+        goal: { r: 2, c: 3 },
+        puddles: [{ r: 1, c: 1 }]
+      },
+      {
+        title: 'Level 2',
+        start: { r: 3, c: 0 },
+        goal: { r: 1, c: 2 },
+        puddles: [{ r: 2, c: 1 }]
+      },
+      {
+        title: 'Level 3',
+        start: { r: 3, c: 0 },
+        goal: { r: 0, c: 3 },
+        puddles: [{ r: 2, c: 1 }, { r: 1, c: 2 }]
+      }
+    ];
+
+    const DIR_ICONS = { up: '⬆️', down: '⬇️', left: '⬅️', right: '➡️' };
+    let currentLevelIdx = 0;
+    let bibiPos = { r: 0, c: 0 };
+    let planSteps = [];
+    let isRunningPlan = false;
+
+    function startGridGame() {
+      playPop(550);
+      showScreen('screen-grid');
+      document.getElementById('grid-bibi-wrap').innerHTML = getBibiSVG('w-full h-full');
+      currentLevelIdx = 0;
+      loadGridLevel();
+    }
+
+    function loadGridLevel() {
+      const lvl = GRID_LEVELS[currentLevelIdx];
+      bibiPos = { ...lvl.start };
+      planSteps = [];
+      isRunningPlan = false;
+
+      document.getElementById('grid-message').textContent = `${lvl.title}: Tap arrows to get the cupcake! 🧁`;
+      document.getElementById('grid-controls').classList.remove('hidden');
+      document.getElementById('grid-next-wrap').classList.add('hidden');
+      renderPlanTray();
+      renderGridBoard();
+      speak(`${lvl.title}. Tap the arrows to guide Bibi to the cupcake!`);
+    }
+
+    function renderGridBoard() {
+      const lvl = GRID_LEVELS[currentLevelIdx];
+      const board = document.getElementById('grid-board');
+      board.innerHTML = '';
+
+      for (let r = 0; r < 4; r++) {
+        for (let c = 0; c < 4; c++) {
+          const tile = document.createElement('div');
+          const isBibi = bibiPos.r === r && bibiPos.c === c;
+          const isGoal = lvl.goal.r === r && lvl.goal.c === c;
+          const isPuddle = lvl.puddles.some(p => p.r === r && p.c === c);
+
+          let bg = 'bg-white';
+          if (isGoal) bg = 'bg-[#FFF3CD]';
+          if (isPuddle) bg = 'bg-[#D0EBFF]';
+
+          tile.className = `${bg} rounded-2xl flex items-center justify-center text-4xl sm:text-5xl shadow-inner border-2 border-[#BBDEFB] relative`;
+
+          if (isBibi) {
+            tile.innerHTML = `<div class="w-12 h-12 sm:w-14 sm:h-14">${getBibiSVG('w-full h-full')}</div>`;
+          } else if (isGoal) {
+            tile.textContent = '🧁';
+          } else if (isPuddle) {
+            tile.textContent = '💧';
+          }
+
+          board.appendChild(tile);
+        }
+      }
+    }
+
+    function addStep(dir) {
+      if (isRunningPlan || planSteps.length >= 8) return;
+      playPop(500 + planSteps.length * 35);
+      planSteps.push(dir);
+      renderPlanTray();
+    }
+
+    function clearPlan() {
+      if (isRunningPlan) return;
+      playPop(400);
+      planSteps = [];
+      const lvl = GRID_LEVELS[currentLevelIdx];
+      bibiPos = { ...lvl.start };
+      renderPlanTray();
+      renderGridBoard();
+      document.getElementById('grid-message').textContent = `${lvl.title}: Tap arrows to get the cupcake! 🧁`;
+    }
+
+    function renderPlanTray(activeIndex = -1) {
+      const tray = document.getElementById('plan-tray');
+      if (planSteps.length === 0) {
+        tray.innerHTML = `<span class="text-[#B8AEC5] text-lg font-semibold">Tap arrows below!</span>`;
+        return;
+      }
+      tray.innerHTML = '';
+      planSteps.forEach((dir, idx) => {
+        const badge = document.createElement('div');
+        const highlight = idx === activeIndex ? 'ring-4 ring-[#FFD166] scale-110 bg-[#FFF3CD]' : 'bg-[#F3F8FF]';
+        badge.className = `${highlight} text-2xl sm:text-3xl w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center border-2 border-[#A2D2FF] transition-transform`;
+        badge.textContent = DIR_ICONS[dir];
+        tray.appendChild(badge);
+      });
+    }
+
+    async function runBibiPlan() {
+      if (isRunningPlan) return;
+      if (planSteps.length === 0) {
+        playBoing();
+        speak("Tap some arrows first!");
+        return;
+      }
+
+      isRunningPlan = true;
+      const lvl = GRID_LEVELS[currentLevelIdx];
+      bibiPos = { ...lvl.start };
+      renderGridBoard();
+
+      for (let i = 0; i < planSteps.length; i++) {
+        renderPlanTray(i);
+        await sleep(420);
+
+        const dir = planSteps[i];
+        let nextR = bibiPos.r;
+        let nextC = bibiPos.c;
+        if (dir === 'up') nextR--;
+        if (dir === 'down') nextR++;
+        if (dir === 'left') nextC--;
+        if (dir === 'right') nextC++;
+
+        // Check bounds or puddle
+        const outOfBounds = nextR < 0 || nextR > 3 || nextC < 0 || nextC > 3;
+        const hitPuddle = lvl.puddles.some(p => p.r === nextR && p.c === nextC);
+
+        if (outOfBounds || hitPuddle) {
+          playBoing();
+          animateBibi('grid-bibi-wrap', 'animate-bibi-wobble');
+          const msg = hitPuddle ? "Splash! Oops! Let's fix the steps! 💧" : "Bump! Oops! Let's fix the steps!";
+          document.getElementById('grid-message').textContent = msg;
+          speak("Oops! Let's fix the steps!");
+          isRunningPlan = false;
+          renderPlanTray(-1);
+          return;
+        }
+
+        // Valid move
+        bibiPos = { r: nextR, c: nextC };
+        playPop(580);
+        renderGridBoard();
+
+        // Check goal
+        if (bibiPos.r === lvl.goal.r && bibiPos.c === lvl.goal.c) {
+          await sleep(250);
+          playCelebrate();
+          launchConfetti();
+          animateBibi('grid-bibi-wrap', 'animate-bibi-jump');
+          document.getElementById('grid-message').textContent = "Yay! You trained Bibi! 🧁🎉";
+          speak("Yay! You trained Bibi!");
+
+          document.getElementById('grid-controls').classList.add('hidden');
+          const nextBtn = document.getElementById('btn-next-level');
+          if (currentLevelIdx === GRID_LEVELS.length - 1) {
+            nextBtn.innerHTML = `<span>Play Again</span> <span>🔄</span>`;
+          } else {
+            nextBtn.innerHTML = `<span>Next Level</span> <span>➡️</span>`;
+          }
+          document.getElementById('grid-next-wrap').classList.remove('hidden');
+          isRunningPlan = false;
+          renderPlanTray(-1);
+          return;
+        }
+      }
+
+      // Stopped short of cupcake
+      await sleep(300);
+      playBoing();
+      animateBibi('grid-bibi-wrap', 'animate-bibi-wobble');
+      document.getElementById('grid-message').textContent = "Almost! Let's add more steps!";
+      speak("Oops! Let's fix the steps!");
+      isRunningPlan = false;
+      renderPlanTray(-1);
+    }
+
+    function nextGridLevel() {
+      playPop(520);
+      currentLevelIdx = (currentLevelIdx + 1) % GRID_LEVELS.length;
+      loadGridLevel();
+    }
+
+    function sleep(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    /* ============================================================
+       8. INITIALIZATION
+       ============================================================ */
+    window.onload = function () {
+      document.getElementById('home-bibi-wrap').innerHTML = getBibiSVG('w-36 h-36 sm:w-44 sm:h-44', true);
+      showScreen('screen-home');
+    };
+  </script>
+</body>
+</html>
