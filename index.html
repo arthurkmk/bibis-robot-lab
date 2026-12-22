@@ -119,24 +119,34 @@
       <span>🤖</span><span class="hidden sm:inline">Bibi's Robot Lab</span>
     </div>
 
-    <div class="flex items-center gap-2 sm:gap-3">
-      <!-- Stars Badge -->
-      <button onclick="openCustomModal()" class="btn-bubbly btn-purple text-white font-bold text-base sm:text-lg px-3.5 py-2.5 rounded-2xl flex items-center gap-1.5" title="Customize Bibi">
-        <span class="text-xl">🎨</span>
-        <span class="hidden sm:inline">Bibi</span>
-        <span class="bg-white/25 px-2 py-0.5 rounded-full text-sm">⭐ <span id="header-stars">5</span></span>
+    <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
+      <!-- Kid Profile Badge -->
+      <button onclick="openProfileModal()" class="btn-bubbly btn-white text-[#3D344A] font-bold text-sm sm:text-base px-3 py-2 rounded-2xl flex items-center gap-1.5 border-2 border-[#EFE6D5]" title="Switch Kid Profile">
+        <span id="header-avatar" class="text-lg">🦁</span>
+        <span id="header-name" class="hidden sm:inline">Player 1</span>
+      </button>
+
+      <!-- Stars / Customize Bibi Badge -->
+      <button onclick="openCustomModal()" class="btn-bubbly btn-purple text-white font-bold text-sm sm:text-base px-3 py-2 rounded-2xl flex items-center gap-1.5" title="Customize Bibi">
+        <span class="text-lg">🎨</span>
+        <span class="bg-white/25 px-2 py-0.5 rounded-full text-xs sm:text-sm">⭐ <span id="header-stars">5</span></span>
       </button>
 
       <!-- IQ / Brain Power Badge -->
-      <button onclick="openIQModal()" class="btn-bubbly btn-sunny text-[#3D344A] font-bold text-base sm:text-lg px-4 py-2.5 rounded-2xl flex items-center gap-2" title="View Brain Power & IQ Report">
-        <span class="text-xl">🧠</span>
+      <button onclick="openIQModal()" class="btn-bubbly btn-sunny text-[#3D344A] font-bold text-sm sm:text-base px-3 py-2 rounded-2xl flex items-center gap-1.5" title="View Brain Power & IQ Report">
+        <span class="text-lg">🧠</span>
         <span>IQ: <span id="header-iq">100</span></span>
       </button>
 
+      <!-- Read-Aloud Toggle -->
+      <button id="btn-read" onclick="toggleReadAloud()" class="btn-bubbly btn-mint text-white font-bold text-sm sm:text-base px-3 py-2 rounded-2xl flex items-center gap-1" title="Auto Read-Aloud for Pre-Readers">
+        <span class="text-lg">🗣️</span>
+        <span id="read-label" class="hidden md:inline">Read</span>
+      </button>
+
       <!-- Sound Toggle -->
-      <button id="btn-sound" onclick="toggleSound()" class="btn-bubbly btn-white text-[#3D344A] font-bold text-base sm:text-lg px-3.5 py-2.5 rounded-2xl flex items-center gap-1.5 border-2 border-[#EFE6D5]">
-        <span id="sound-icon" class="text-xl">🔊</span>
-        <span id="sound-label" class="hidden md:inline">Sound</span>
+      <button id="btn-sound" onclick="toggleSound()" class="btn-bubbly btn-white text-[#3D344A] font-bold text-sm sm:text-base px-3 py-2 rounded-2xl flex items-center gap-1 border-2 border-[#EFE6D5]">
+        <span id="sound-icon" class="text-lg">🔊</span>
       </button>
     </div>
   </header>
@@ -154,6 +164,31 @@
             23 Brain Games! Go from <span class="text-[#52B788]">Easy</span> → <span class="text-[#4EA8DE]">Intermediate</span> → <span class="text-[#9B7EDE]">Advanced</span>!
           </p>
         </div>
+      </div>
+
+      <!-- Special Modes: Daily Quest & 2-Player Battle -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full max-w-3xl">
+        <button onclick="startDailyQuest()" class="btn-bubbly btn-sunny text-[#3D344A] rounded-3xl p-4 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 text-left">
+            <span class="text-4xl">⚡</span>
+            <div>
+              <div class="text-xl font-bold leading-tight">Today's 3-Game Quest</div>
+              <div class="text-sm font-semibold opacity-80">Easy → Interm. → Adv. (+10 ⭐)</div>
+            </div>
+          </div>
+          <span id="quest-badge" class="bg-white/60 px-3 py-1.5 rounded-2xl font-bold text-base">0/3</span>
+        </button>
+
+        <button onclick="open2PMenu()" class="btn-bubbly btn-coral text-white rounded-3xl p-4 flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 text-left">
+            <span class="text-4xl">👨‍👩‍👧‍👦</span>
+            <div>
+              <div class="text-xl font-bold leading-tight">2-Player Battle</div>
+              <div class="text-sm font-semibold opacity-90">Sibling or Parent vs Kid!</div>
+            </div>
+          </div>
+          <span class="bg-white/25 px-3 py-1.5 rounded-2xl font-bold text-base">Play!</span>
+        </button>
       </div>
 
       <!-- Category Filter Pills -->
@@ -203,6 +238,43 @@
     </section>
 
   </main>
+
+  <!-- ==================== KID PROFILES MODAL ==================== -->
+  <div id="profile-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-[#FFFBF2] border-4 border-[#4EA8DE] rounded-[2rem] max-w-md w-full p-6 shadow-2xl flex flex-col gap-4 animate-pop-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h2 class="text-2xl font-bold text-[#3D344A] flex items-center gap-2"><span>👤</span> Kid Profiles</h2>
+        <button onclick="closeProfileModal()" class="btn-bubbly btn-coral text-white font-bold w-10 h-10 rounded-full text-xl flex items-center justify-center">✕</button>
+      </div>
+      <div id="profile-list" class="flex flex-col gap-2"></div>
+      <div class="bg-white border-2 border-[#E2D9C8] rounded-2xl p-3 flex flex-col gap-2">
+        <div class="font-bold text-sm text-[#8A7D9B]">Add New Kid</div>
+        <div class="flex gap-2">
+          <input id="new-kid-name" type="text" maxlength="14" placeholder="Kid's name (e.g. Mia)" class="flex-1 border-2 border-[#E2D9C8] rounded-xl px-3 py-2 font-bold outline-none focus:border-[#4EA8DE]" />
+          <select id="new-kid-avatar" class="border-2 border-[#E2D9C8] rounded-xl px-2 py-2 text-2xl bg-white">
+            <option>🦁</option><option>🦄</option><option>🐼</option><option>🦊</option><option>🐸</option><option>🚀</option><option>🦋</option><option>🦖</option>
+          </select>
+        </div>
+        <button onclick="addKidProfile()" class="btn-bubbly btn-sky text-white font-bold py-2 rounded-xl">➕ Add Profile</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2-PLAYER BATTLE MODAL ==================== -->
+  <div id="p2-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-[#FFFBF2] border-4 border-[#FF7E67] rounded-[2rem] max-w-md w-full p-6 shadow-2xl flex flex-col gap-4 animate-pop-in text-center">
+      <div class="flex items-center justify-between">
+        <h2 class="text-2xl font-bold text-[#3D344A]">👨‍👩‍👧‍👦 2-Player Battle</h2>
+        <button onclick="close2PMenu()" class="btn-bubbly btn-coral text-white font-bold w-10 h-10 rounded-full text-xl flex items-center justify-center">✕</button>
+      </div>
+      <p class="font-semibold text-[#6E627D]">Take turns! 3 rounds each. Who will win?</p>
+      <div class="grid grid-cols-1 gap-3">
+        <button onclick="start2PGame('math')" class="btn-bubbly btn-mint text-white font-bold py-4 rounded-2xl text-xl">🔢 Math Race</button>
+        <button onclick="start2PGame('spot')" class="btn-bubbly btn-sunny text-[#3D344A] font-bold py-4 rounded-2xl text-xl">🔍 Spot the Difference</button>
+        <button onclick="start2PGame('compare')" class="btn-bubbly btn-sky text-white font-bold py-4 rounded-2xl text-xl">⚖️ Bigger Number</button>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== CUSTOMIZE BIBI MODAL ==================== -->
   <div id="custom-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
@@ -277,7 +349,20 @@
        1. SOUND & VOICE ENGINE
        ============================================================ */
     let soundEnabled = true;
+    let readAloudEnabled = true;
     let audioCtx = null;
+
+    function toggleReadAloud() {
+      readAloudEnabled = !readAloudEnabled;
+      const btn = document.getElementById('btn-read');
+      btn.className = `btn-bubbly ${readAloudEnabled ? 'btn-mint text-white' : 'btn-white text-[#3D344A] border-2 border-[#EFE6D5]'} font-bold text-sm sm:text-base px-3 py-2 rounded-2xl flex items-center gap-1`;
+      if (readAloudEnabled) {
+        playPop(600);
+        speak("Read aloud is on!");
+      } else {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+      }
+    }
 
     function getAudioCtx() {
       if (!audioCtx) {
@@ -297,7 +382,7 @@
     }
 
     function speak(text) {
-      if (!soundEnabled || !('speechSynthesis' in window)) return;
+      if (!soundEnabled || !readAloudEnabled || !('speechSynthesis' in window)) return;
       try {
         window.speechSynthesis.cancel();
         const u = new SpeechSynthesisUtterance(text);
@@ -384,17 +469,8 @@
       { id: 'star', label: 'Starry', icon: '⭐', cost: 4 }
     ];
 
-    let bibiCustom = JSON.parse(localStorage.getItem('bibi_custom') || 'null') || {
-      stars: 5,
-      color: '#4EA8DE',
-      hat: 'none',
-      glasses: 'none',
-      unlockedHats: ['none'],
-      unlockedGlasses: ['none']
-    };
-
     function saveCustom() {
-      localStorage.setItem('bibi_custom', JSON.stringify(bibiCustom));
+      saveProfiles();
       document.getElementById('header-stars').textContent = bibiCustom.stars;
       const cs = document.getElementById('custom-stars');
       if (cs) cs.textContent = bibiCustom.stars;
@@ -583,19 +659,205 @@
     }
 
     /* ============================================================
-       3. IQ & CAPABILITY SCORING SYSTEM
+       3. KID PROFILES, IQ & DAILY QUEST SYSTEM
        ============================================================ */
-    const DEFAULT_STATS = {
-      iq: 100,
-      solved: 0,
-      caps: { logic: 10, math: 10, language: 10, memory: 10, patterns: 10 }
+    const todayStr = () => new Date().toISOString().slice(0, 10);
+    const makeDefaultProfile = (id, name, avatar) => ({
+      id, name, avatar,
+      iq: 100, solved: 0,
+      caps: { logic: 10, math: 10, language: 10, memory: 10, patterns: 10 },
+      custom: { stars: 5, color: '#4EA8DE', hat: 'none', glasses: 'none', unlockedHats: ['none'], unlockedGlasses: ['none'] },
+      quest: { date: todayStr(), games: ['sort', 'add', 'pattern'], done: [] }
+    });
+
+    let profilesStore = JSON.parse(localStorage.getItem('bibi_profiles') || 'null') || {
+      activeId: 'p1',
+      list: [makeDefaultProfile('p1', 'Player 1', '🦁')]
     };
 
-    let stats = JSON.parse(localStorage.getItem('bibi_iq_stats') || 'null') || JSON.parse(JSON.stringify(DEFAULT_STATS));
+    function getActiveProfile() {
+      return profilesStore.list.find(p => p.id === profilesStore.activeId) || profilesStore.list[0];
+    }
 
-    function saveStats() {
-      localStorage.setItem('bibi_iq_stats', JSON.stringify(stats));
-      document.getElementById('header-iq').textContent = stats.iq;
+    let stats = getActiveProfile();
+    let bibiCustom = stats.custom;
+    let inQuestMode = false;
+    let in2PMode = false;
+
+    function saveProfiles() {
+      const p = getActiveProfile();
+      p.iq = stats.iq;
+      p.solved = stats.solved;
+      p.caps = stats.caps;
+      p.custom = bibiCustom;
+      localStorage.setItem('bibi_profiles', JSON.stringify(profilesStore));
+      document.getElementById('header-iq').textContent = p.iq;
+      document.getElementById('header-stars').textContent = p.custom.stars;
+      document.getElementById('header-avatar').textContent = p.avatar;
+      document.getElementById('header-name').textContent = p.name;
+      updateQuestBadge();
+    }
+
+    function saveStats() { saveProfiles(); }
+
+    function openProfileModal() {
+      playPop(560);
+      renderProfileList();
+      document.getElementById('profile-modal').classList.remove('hidden');
+    }
+
+    function closeProfileModal() {
+      playPop(440);
+      document.getElementById('profile-modal').classList.add('hidden');
+    }
+
+    function renderProfileList() {
+      document.getElementById('profile-list').innerHTML = profilesStore.list.map(p => `
+        <button onclick="switchProfile('${p.id}')" class="btn-bubbly ${p.id === profilesStore.activeId ? 'btn-mint text-white' : 'btn-white border-2 border-[#E2D9C8]'} rounded-2xl p-3 flex items-center justify-between font-bold">
+          <span class="flex items-center gap-2 text-lg"><span class="text-2xl">${p.avatar}</span> ${p.name}</span>
+          <span class="text-sm">🧠 ${p.iq} | ⭐ ${p.custom.stars}</span>
+        </button>
+      `).join('');
+    }
+
+    function switchProfile(id) {
+      playPop(600);
+      profilesStore.activeId = id;
+      stats = getActiveProfile();
+      bibiCustom = stats.custom;
+      saveProfiles();
+      saveCustom();
+      closeProfileModal();
+    }
+
+    function addKidProfile() {
+      const name = document.getElementById('new-kid-name').value.trim();
+      const avatar = document.getElementById('new-kid-avatar').value;
+      if (!name) return;
+      const id = 'p' + Date.now();
+      profilesStore.list.push(makeDefaultProfile(id, name, avatar));
+      document.getElementById('new-kid-name').value = '';
+      switchProfile(id);
+    }
+
+    function updateQuestBadge() {
+      const p = getActiveProfile();
+      if (!p.quest || p.quest.date !== todayStr()) {
+        const pool = shuffle(GAMES).slice(0, 3).map(g => g.id);
+        p.quest = { date: todayStr(), games: pool, done: [] };
+      }
+      const badge = document.getElementById('quest-badge');
+      if (badge) badge.textContent = p.quest.done.length >= 3 ? '3/3 🏆' : `${p.quest.done.length}/3`;
+    }
+
+    function startDailyQuest() {
+      const p = getActiveProfile();
+      updateQuestBadge();
+      if (p.quest.done.length >= 3) {
+        playCelebrate();
+        launchConfetti();
+        speak("You already finished Today's 3-Game Quest! Great job!");
+        return;
+      }
+      inQuestMode = true;
+      const step = p.quest.done.length;
+      launchGame(p.quest.games[step], step);
+    }
+
+    /* --- 2-PLAYER BATTLE MODE --- */
+    let p2State = { game: 'math', turn: 1, round: 1, s1: 0, s2: 0 };
+
+    function open2PMenu() {
+      playPop(560);
+      document.getElementById('p2-modal').classList.remove('hidden');
+    }
+
+    function close2PMenu() {
+      playPop(440);
+      document.getElementById('p2-modal').classList.add('hidden');
+    }
+
+    function start2PGame(type) {
+      close2PMenu();
+      in2PMode = true;
+      inQuestMode = false;
+      p2State = { game: type, turn: 1, round: 1, s1: 0, s2: 0 };
+      document.getElementById('screen-home').classList.add('hidden');
+      document.getElementById('screen-game').classList.remove('hidden');
+      document.getElementById('btn-home').classList.remove('hidden');
+      document.getElementById('home-spacer').classList.add('hidden');
+      document.getElementById('game-bibi-wrap').innerHTML = getBibiSVG('w-full h-full');
+      document.getElementById('game-title-badge').textContent = '👨‍👩‍👧‍👦 2-Player Battle';
+      document.getElementById('game-cat-badge').textContent = 'VS MODE';
+      run2PTurn();
+    }
+
+    function run2PTurn() {
+      if (p2State.round > 3) {
+        const winner = p2State.s1 > p2State.s2 ? 'Player 1 Wins! 🏆' : p2State.s2 > p2State.s1 ? 'Player 2 Wins! 🏆' : "It's a Tie! 🤝";
+        playCelebrate(); launchConfetti();
+        setMsg(winner);
+        document.getElementById('game-stage').innerHTML = `
+          <div class="bg-white border-4 border-[#FFD166] rounded-3xl p-6 text-center w-full max-w-md">
+            <div class="text-3xl font-bold mb-2">${winner}</div>
+            <div class="text-xl font-bold text-[#6E627D]">Player 1: ${p2State.s1} — Player 2: ${p2State.s2}</div>
+          </div>
+          <button onclick="open2PMenu()" class="btn-bubbly btn-mint text-white font-bold px-8 py-4 rounded-2xl text-2xl">🔄 Play Again</button>`;
+        in2PMode = false;
+        return;
+      }
+
+      const turnBanner = `
+        <div class="flex items-center justify-between w-full max-w-md bg-white border-4 border-[#FF7E67] rounded-2xl px-4 py-2 font-bold">
+          <span class="${p2State.turn === 1 ? 'text-[#FF7E67] scale-110' : 'opacity-60'}">P1: ${p2State.s1}</span>
+          <span class="text-sm text-[#8A7D9B]">Round ${p2State.round}/3</span>
+          <span class="${p2State.turn === 2 ? 'text-[#4EA8DE] scale-110' : 'opacity-60'}">P2: ${p2State.s2}</span>
+        </div>`;
+
+      setMsg(`Player ${p2State.turn}'s Turn!`);
+      const stage = document.getElementById('game-stage');
+
+      if (p2State.game === 'math') {
+        const a = randInt(2, 9), b = randInt(2, 9), ans = a + b;
+        const opts = shuffle([ans, ans + 1, ans - 1, ans + 2]);
+        stage.innerHTML = `${turnBanner}
+          <div class="bg-white border-4 border-[#52B788] rounded-3xl px-8 py-5 text-4xl font-bold">${a} + ${b} = ?</div>
+          <div class="grid grid-cols-2 gap-3 w-full max-w-md">
+            ${opts.map(o => `<button onclick="window._p2Ans(${o === ans})" class="btn-bubbly btn-sky text-white text-3xl font-bold py-5 rounded-3xl">${o}</button>`).join('')}
+          </div>`;
+      } else if (p2State.game === 'compare') {
+        let a = randInt(1, 50), b = randInt(1, 50); if (a === b) b++;
+        const ans = Math.max(a, b);
+        stage.innerHTML = `${turnBanner}
+          <div class="text-2xl font-bold">Tap the BIGGER number!</div>
+          <div class="grid grid-cols-2 gap-4 w-full max-w-md">
+            <button onclick="window._p2Ans(${a === ans})" class="btn-bubbly btn-coral text-white text-4xl font-bold py-8 rounded-3xl">${a}</button>
+            <button onclick="window._p2Ans(${b === ans})" class="btn-bubbly btn-purple text-white text-4xl font-bold py-8 rounded-3xl">${b}</button>
+          </div>`;
+      } else {
+        const pairs = [['😀', '😎'], ['🍎', '🍅'], ['🐻', '🐨']];
+        const [m, d] = pairs[randInt(0, 2)], idx = randInt(0, 8);
+        stage.innerHTML = `${turnBanner}
+          <div class="grid grid-cols-3 gap-2 bg-white border-4 border-[#FFD166] p-3 rounded-3xl">
+            ${Array.from({ length: 9 }, (_, i) => `<button onclick="window._p2Ans(${i === idx})" class="btn-bubbly bg-[#FFFBF2] border-2 border-[#EFE6D5] text-4xl w-16 h-16 rounded-2xl">${i === idx ? d : m}</button>`).join('')}
+          </div>`;
+      }
+
+      window._p2Ans = (ok) => {
+        if (ok) {
+          playPop(650);
+          if (p2State.turn === 1) p2State.s1++; else p2State.s2++;
+        } else {
+          playBoing();
+        }
+        if (p2State.turn === 1) {
+          p2State.turn = 2;
+        } else {
+          p2State.turn = 1;
+          p2State.round++;
+        }
+        run2PTurn();
+      };
     }
 
     function awardCapability(category, difficultyIdx) {
@@ -604,9 +866,16 @@
       stats.caps[category] = Math.min(100, (stats.caps[category] || 10) + capGain);
       stats.iq = Math.min(200, stats.iq + iqGain);
       stats.solved++;
-      saveStats();
       bibiCustom.stars += (difficultyIdx + 1);
-      saveCustom();
+      if (inQuestMode) {
+        const p = getActiveProfile();
+        if (!p.quest.done.includes(currentGame.id)) p.quest.done.push(currentGame.id);
+        if (p.quest.done.length >= 3) {
+          bibiCustom.stars += 10;
+          stats.iq = Math.min(200, stats.iq + 5);
+        }
+      }
+      saveProfiles();
     }
 
     function getIQRank(iq) {
@@ -653,8 +922,10 @@
     }
 
     function resetIQStats() {
-      stats = JSON.parse(JSON.stringify(DEFAULT_STATS));
-      saveStats();
+      stats.iq = 100;
+      stats.solved = 0;
+      stats.caps = { logic: 10, math: 10, language: 10, memory: 10, patterns: 10 };
+      saveProfiles();
       openIQModal();
     }
 
@@ -719,11 +990,14 @@
 
     function goHome() {
       playPop(440);
+      inQuestMode = false;
+      in2PMode = false;
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
       document.getElementById('screen-game').classList.add('hidden');
       document.getElementById('screen-home').classList.remove('hidden');
       document.getElementById('btn-home').classList.add('hidden');
       document.getElementById('home-spacer').classList.remove('hidden');
+      updateQuestBadge();
     }
 
     function launchGame(gameId, diff = 0) {
@@ -775,15 +1049,21 @@
       setMsg(msg, true);
 
       const stage = document.getElementById('game-stage');
-      const nextDiffBtn = currentDiff < 2
-        ? `<button onclick="setDifficulty(${currentDiff + 1})" class="btn-bubbly btn-purple text-white text-xl font-bold px-6 py-3 rounded-2xl">Try ${currentDiff === 0 ? 'Intermediate 🚀' : 'Advanced 🏆'}</button>`
-        : '';
+      let nextBtn = '';
+      if (inQuestMode) {
+        const p = getActiveProfile();
+        nextBtn = p.quest.done.length < 3
+          ? `<button onclick="startDailyQuest()" class="btn-bubbly btn-sunny text-[#3D344A] text-xl font-bold px-6 py-3 rounded-2xl">⚡ Next Quest Game (${p.quest.done.length}/3)</button>`
+          : `<button onclick="goHome()" class="btn-bubbly btn-sunny text-[#3D344A] text-xl font-bold px-6 py-3 rounded-2xl">🏆 Quest Complete! (+10 ⭐)</button>`;
+      } else if (currentDiff < 2) {
+        nextBtn = `<button onclick="setDifficulty(${currentDiff + 1})" class="btn-bubbly btn-purple text-white text-xl font-bold px-6 py-3 rounded-2xl">Try ${currentDiff === 0 ? 'Intermediate 🚀' : 'Advanced 🏆'}</button>`;
+      }
 
       const winBar = document.createElement('div');
       winBar.className = 'flex flex-wrap items-center justify-center gap-3 mt-2 animate-pop-in';
       winBar.innerHTML = `
         <button onclick="startCurrentGame()" class="btn-bubbly btn-mint text-white text-xl font-bold px-6 py-3 rounded-2xl">🔄 Play Again</button>
-        ${nextDiffBtn}
+        ${nextBtn}
       `;
       stage.appendChild(winBar);
     }
