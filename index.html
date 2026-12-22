@@ -120,6 +120,12 @@
     </div>
 
     <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap justify-end">
+      <!-- 5-Min Play Timer -->
+      <div id="timer-badge" class="bg-white text-[#3D344A] font-bold text-sm sm:text-base px-3 py-2 rounded-2xl flex items-center gap-1 border-2 border-[#EFE6D5]" title="Play Timer">
+        <span>⏱️</span>
+        <span id="timer-display">5:00</span>
+      </div>
+
       <!-- Kid Profile Badge -->
       <button onclick="openProfileModal()" class="btn-bubbly btn-white text-[#3D344A] font-bold text-sm sm:text-base px-3 py-2 rounded-2xl flex items-center gap-1.5 border-2 border-[#EFE6D5]" title="Switch Kid Profile">
         <span id="header-avatar" class="text-lg">🦁</span>
@@ -238,6 +244,24 @@
     </section>
 
   </main>
+
+  <!-- ==================== 5-MIN TIME'S UP LOCK OVERLAY ==================== -->
+  <div id="lock-modal" class="hidden fixed inset-0 bg-[#3D344A]/95 z-[60] flex items-center justify-center p-4">
+    <div class="bg-[#FFFBF2] border-4 border-[#FFD166] rounded-[2rem] max-w-md w-full p-6 shadow-2xl flex flex-col items-center gap-4 text-center animate-pop-in">
+      <div class="text-6xl">🌙</div>
+      <h2 class="text-3xl font-bold text-[#3D344A]">Time's Up!</h2>
+      <p class="text-lg font-semibold text-[#6E627D]">Great playing today! Time to rest your eyes and take a break.</p>
+      <div class="w-full bg-white border-2 border-[#E2D9C8] rounded-2xl p-4 flex flex-col gap-2 mt-2">
+        <div class="text-xs font-bold text-[#8A7D9B] uppercase tracking-wider">Parent Unlock (+5 Mins)</div>
+        <div id="parent-math-q" class="text-xl font-bold text-[#3D344A]">Solve: 14 + 9 = ?</div>
+        <div class="flex gap-2">
+          <input id="parent-math-input" type="number" placeholder="Answer" class="flex-1 border-2 border-[#E2D9C8] rounded-xl px-3 py-2 font-bold text-center text-lg outline-none focus:border-[#4EA8DE]" />
+          <button onclick="unlockTimer()" class="btn-bubbly btn-mint text-white font-bold px-5 py-2 rounded-xl">Unlock</button>
+        </div>
+        <div id="parent-math-err" class="hidden text-sm font-bold text-[#E05A43]">Try again!</div>
+      </div>
+    </div>
+  </div>
 
   <!-- ==================== KID PROFILES MODAL ==================== -->
   <div id="profile-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
@@ -1695,10 +1719,62 @@
     /* ============================================================
        6. INITIALIZATION
        ============================================================ */
+    /* ============================================================
+       7. 5-MINUTE PLAY TIMER & PARENT LOCK
+       ============================================================ */
+    let parentMathAns = 23;
+
+    function initPlayTimer() {
+      let endTime = Number(localStorage.getItem('bibi_timer_end') || 0);
+      if (!endTime) {
+        endTime = Date.now() + 5 * 60 * 1000;
+        localStorage.setItem('bibi_timer_end', String(endTime));
+      }
+      setInterval(tickPlayTimer, 1000);
+      tickPlayTimer();
+    }
+
+    function tickPlayTimer() {
+      const endTime = Number(localStorage.getItem('bibi_timer_end') || 0);
+      const remSec = Math.max(0, Math.ceil((endTime - Date.now()) / 1000));
+      const m = Math.floor(remSec / 60);
+      const s = remSec % 60;
+      const disp = document.getElementById('timer-display');
+      if (disp) disp.textContent = `${m}:${s < 10 ? '0' : ''}${s}`;
+
+      if (remSec <= 0) {
+        const lock = document.getElementById('lock-modal');
+        if (lock && lock.classList.contains('hidden')) {
+          const a = randInt(12, 25), b = randInt(7, 19);
+          parentMathAns = a + b;
+          document.getElementById('parent-math-q').textContent = `Solve: ${a} + ${b} = ?`;
+          document.getElementById('parent-math-input').value = '';
+          document.getElementById('parent-math-err').classList.add('hidden');
+          lock.classList.remove('hidden');
+          if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+          speak("Time is up! Great playing today. Time to rest your eyes!");
+        }
+      }
+    }
+
+    function unlockTimer() {
+      const val = Number(document.getElementById('parent-math-input').value);
+      if (val === parentMathAns) {
+        playCelebrate();
+        localStorage.setItem('bibi_timer_end', String(Date.now() + 5 * 60 * 1000));
+        document.getElementById('lock-modal').classList.add('hidden');
+        tickPlayTimer();
+      } else {
+        playBoing();
+        document.getElementById('parent-math-err').classList.remove('hidden');
+      }
+    }
+
     window.onload = function () {
       saveCustom();
       saveStats();
       renderHomeGrid();
+      initPlayTimer();
     };
   </script>
 </body>
