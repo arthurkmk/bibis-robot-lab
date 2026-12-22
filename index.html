@@ -3,16 +3,13 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Bibi's Robot Lab</title>
-  <!-- Tailwind CSS for responsive layout and utilities -->
+  <title>Bibi's Robot Lab — 23 Brain Games</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Playful rounded font for young kids -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&display=swap" rel="stylesheet">
 
   <style>
-    /* Base styling and joyful pastel theme */
     :root {
       --bg-cream: #FFFBF2;
       --coral: #FF7E67;
@@ -45,125 +42,48 @@
       overflow-x: hidden;
     }
 
-    /* Bubbly 3D Buttons for little fingers */
     .btn-bubbly {
       transition: transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.12s ease;
       cursor: pointer;
     }
     .btn-bubbly:active {
-      transform: translateY(5px) scale(0.97);
+      transform: translateY(4px) scale(0.97);
     }
 
-    .btn-coral {
-      background-color: var(--coral);
-      box-shadow: 0 7px 0 var(--coral-dark), 0 10px 20px rgba(255, 126, 103, 0.25);
-    }
-    .btn-coral:active {
-      box-shadow: 0 2px 0 var(--coral-dark);
-    }
+    .btn-coral { background-color: var(--coral); box-shadow: 0 6px 0 var(--coral-dark), 0 8px 16px rgba(255, 126, 103, 0.25); }
+    .btn-coral:active { box-shadow: 0 2px 0 var(--coral-dark); }
 
-    .btn-sunny {
-      background-color: var(--sunny);
-      box-shadow: 0 7px 0 var(--sunny-dark), 0 10px 20px rgba(255, 209, 102, 0.3);
-    }
-    .btn-sunny:active {
-      box-shadow: 0 2px 0 var(--sunny-dark);
-    }
+    .btn-sunny { background-color: var(--sunny); box-shadow: 0 6px 0 var(--sunny-dark), 0 8px 16px rgba(255, 209, 102, 0.3); }
+    .btn-sunny:active { box-shadow: 0 2px 0 var(--sunny-dark); }
 
-    .btn-sky {
-      background-color: var(--sky);
-      box-shadow: 0 7px 0 var(--sky-dark), 0 10px 20px rgba(78, 168, 222, 0.25);
-    }
-    .btn-sky:active {
-      box-shadow: 0 2px 0 var(--sky-dark);
-    }
+    .btn-sky { background-color: var(--sky); box-shadow: 0 6px 0 var(--sky-dark), 0 8px 16px rgba(78, 168, 222, 0.25); }
+    .btn-sky:active { box-shadow: 0 2px 0 var(--sky-dark); }
 
-    .btn-mint {
-      background-color: var(--mint);
-      box-shadow: 0 7px 0 var(--mint-dark), 0 10px 20px rgba(82, 183, 136, 0.25);
-    }
-    .btn-mint:active {
-      box-shadow: 0 2px 0 var(--mint-dark);
-    }
+    .btn-mint { background-color: var(--mint); box-shadow: 0 6px 0 var(--mint-dark), 0 8px 16px rgba(82, 183, 136, 0.25); }
+    .btn-mint:active { box-shadow: 0 2px 0 var(--mint-dark); }
 
-    .btn-purple {
-      background-color: var(--purple);
-      box-shadow: 0 7px 0 var(--purple-dark), 0 10px 20px rgba(155, 126, 222, 0.25);
-    }
-    .btn-purple:active {
-      box-shadow: 0 2px 0 var(--purple-dark);
-    }
+    .btn-purple { background-color: var(--purple); box-shadow: 0 6px 0 var(--purple-dark), 0 8px 16px rgba(155, 126, 222, 0.25); }
+    .btn-purple:active { box-shadow: 0 2px 0 var(--purple-dark); }
 
-    .btn-white {
-      background-color: #FFFFFF;
-      box-shadow: 0 6px 0 #E2D9C8, 0 8px 16px rgba(61, 52, 74, 0.08);
-    }
-    .btn-white:active {
-      box-shadow: 0 2px 0 #E2D9C8;
-    }
+    .btn-white { background-color: #FFFFFF; box-shadow: 0 5px 0 #E2D9C8, 0 6px 12px rgba(61, 52, 74, 0.08); }
+    .btn-white:active { box-shadow: 0 2px 0 #E2D9C8; }
 
-    /* Bibi Animations */
-    @keyframes bibiBounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
-    }
-    @keyframes bibiWave {
-      0%, 100% { transform: rotate(0deg); }
-      25% { transform: rotate(-22deg); }
-      75% { transform: rotate(15deg); }
-    }
-    @keyframes bibiBlink {
-      0%, 90%, 100% { transform: scaleY(1); }
-      95% { transform: scaleY(0.1); }
-    }
-    @keyframes bibiWobble {
-      0%, 100% { transform: rotate(0deg) scale(1); }
-      20% { transform: rotate(-14deg) scale(1.06); }
-      40% { transform: rotate(14deg) scale(1.06); }
-      60% { transform: rotate(-10deg) scale(1.04); }
-      80% { transform: rotate(10deg) scale(1.04); }
-    }
-    @keyframes bibiJump {
-      0%, 100% { transform: translateY(0) scale(1); }
-      40% { transform: translateY(-20px) scale(1.1); }
-      60% { transform: translateY(-16px) scale(1.08); }
-    }
-    @keyframes popIn {
-      0% { transform: scale(0.4); opacity: 0; }
-      70% { transform: scale(1.12); opacity: 1; }
-      100% { transform: scale(1); opacity: 1; }
-    }
-    @keyframes gentleWiggle {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-8px) rotate(-4deg); }
-      75% { transform: translateX(8px) rotate(4deg); }
-    }
+    @keyframes bibiBounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+    @keyframes bibiWave { 0%, 100% { transform: rotate(0deg); } 25% { transform: rotate(-22deg); } 75% { transform: rotate(15deg); } }
+    @keyframes bibiBlink { 0%, 90%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.1); } }
+    @keyframes bibiWobble { 0%, 100% { transform: rotate(0deg) scale(1); } 25% { transform: rotate(-12deg) scale(1.05); } 75% { transform: rotate(12deg) scale(1.05); } }
+    @keyframes bibiJump { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-16px) scale(1.08); } }
+    @keyframes popIn { 0% { transform: scale(0.4); opacity: 0; } 70% { transform: scale(1.1); opacity: 1; } 100% { transform: scale(1); opacity: 1; } }
+    @keyframes gentleWiggle { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-7px) rotate(-3deg); } 75% { transform: translateX(7px) rotate(3deg); } }
 
-    .animate-bibi-idle {
-      animation: bibiBounce 2.2s ease-in-out infinite;
-    }
-    .animate-bibi-wave {
-      transform-origin: 85% 55%;
-      animation: bibiWave 1.4s ease-in-out infinite;
-    }
-    .animate-bibi-eye {
-      transform-origin: center;
-      animation: bibiBlink 3.6s infinite;
-    }
-    .animate-bibi-wobble {
-      animation: bibiWobble 0.65s ease-in-out 2;
-    }
-    .animate-bibi-jump {
-      animation: bibiJump 0.6s ease-in-out 2;
-    }
-    .animate-pop-in {
-      animation: popIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
-    }
-    .animate-wiggle {
-      animation: gentleWiggle 0.4s ease-in-out;
-    }
+    .animate-bibi-idle { animation: bibiBounce 2.2s ease-in-out infinite; }
+    .animate-bibi-wave { transform-origin: 85% 55%; animation: bibiWave 1.4s ease-in-out infinite; }
+    .animate-bibi-eye { transform-origin: center; animation: bibiBlink 3.6s infinite; }
+    .animate-bibi-wobble { animation: bibiWobble 0.55s ease-in-out 2; }
+    .animate-bibi-jump { animation: bibiJump 0.5s ease-in-out 2; }
+    .animate-pop-in { animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .animate-wiggle { animation: gentleWiggle 0.38s ease-in-out; }
 
-    /* Confetti Canvas */
     #confetti-canvas {
       position: fixed;
       top: 0;
@@ -174,274 +94,173 @@
       z-index: 100;
     }
 
-    /* Chart stack highlight */
     .winner-glow {
-      box-shadow: 0 0 0 6px #FFD166, 0 0 28px rgba(255, 209, 102, 0.9);
-      transform: scale(1.04);
+      box-shadow: 0 0 0 5px #FFD166, 0 0 24px rgba(255, 209, 102, 0.9);
+      transform: scale(1.03);
       transition: all 0.3s ease;
+    }
+
+    .shadow-silhouette {
+      filter: brightness(0) opacity(0.85);
     }
   </style>
 </head>
 <body class="flex flex-col min-h-screen">
 
-  <!-- Confetti Canvas Overlay -->
   <canvas id="confetti-canvas"></canvas>
 
   <!-- Top Navigation Bar -->
-  <header class="w-full max-w-4xl mx-auto px-4 pt-4 pb-2 flex items-center justify-between z-20">
-    <!-- Home Button (Hidden on Home Screen) -->
-    <button id="btn-home" onclick="goHome()" class="hidden btn-bubbly btn-white text-[#3D344A] font-bold text-xl sm:text-2xl px-5 py-3 rounded-3xl flex items-center gap-2 border-2 border-[#EFE6D5]" aria-label="Go Home">
-      <span class="text-2xl sm:text-3xl">🏠</span>
+  <header class="w-full max-w-5xl mx-auto px-4 pt-3 pb-2 flex items-center justify-between gap-2 z-20">
+    <button id="btn-home" onclick="goHome()" class="hidden btn-bubbly btn-white text-[#3D344A] font-bold text-lg sm:text-xl px-4 py-2.5 rounded-2xl flex items-center gap-2 border-2 border-[#EFE6D5]">
+      <span class="text-xl sm:text-2xl">🏠</span>
       <span>Home</span>
     </button>
-    <div id="home-spacer" class="w-10"></div>
+    <div id="home-spacer" class="font-bold text-lg sm:text-xl text-[#6E627D] flex items-center gap-2">
+      <span>🤖</span><span class="hidden sm:inline">Bibi's Robot Lab</span>
+    </div>
 
-    <!-- Sound & Voice Toggle -->
-    <button id="btn-sound" onclick="toggleSound()" class="btn-bubbly btn-white text-[#3D344A] font-bold text-lg sm:text-xl px-4 py-3 rounded-3xl flex items-center gap-2 border-2 border-[#EFE6D5]" aria-label="Toggle Sound and Voice">
-      <span id="sound-icon" class="text-2xl">🔊</span>
-      <span id="sound-label" class="hidden sm:inline">Sound On</span>
-    </button>
+    <div class="flex items-center gap-2 sm:gap-3">
+      <!-- IQ / Brain Power Badge -->
+      <button onclick="openIQModal()" class="btn-bubbly btn-sunny text-[#3D344A] font-bold text-base sm:text-lg px-4 py-2.5 rounded-2xl flex items-center gap-2" title="View Brain Power & IQ Report">
+        <span class="text-xl">🧠</span>
+        <span>IQ: <span id="header-iq">100</span></span>
+      </button>
+
+      <!-- Sound Toggle -->
+      <button id="btn-sound" onclick="toggleSound()" class="btn-bubbly btn-white text-[#3D344A] font-bold text-base sm:text-lg px-3.5 py-2.5 rounded-2xl flex items-center gap-1.5 border-2 border-[#EFE6D5]">
+        <span id="sound-icon" class="text-xl">🔊</span>
+        <span id="sound-label" class="hidden md:inline">Sound</span>
+      </button>
+    </div>
   </header>
 
-  <!-- Main App Container -->
-  <main class="flex-1 w-full max-w-4xl mx-auto px-4 pb-8 flex flex-col items-center justify-center">
+  <!-- Main Container -->
+  <main class="flex-1 w-full max-w-5xl mx-auto px-4 pb-10 flex flex-col items-center">
 
     <!-- ==================== HOME SCREEN ==================== -->
-    <section id="screen-home" class="w-full flex flex-col items-center text-center gap-6">
-      <!-- Bibi Mascot & Greeting -->
-      <div class="flex flex-col items-center gap-2">
-        <div id="home-bibi-wrap" onclick="bibiSayHello()" class="cursor-pointer transition-transform hover:scale-105" title="Tap Bibi!">
-          <!-- Bibi SVG injected by JS -->
-        </div>
-        <div class="bg-white border-4 border-[#FFE4B5] rounded-3xl px-6 py-3 shadow-md max-w-md">
-          <h1 class="text-3xl sm:text-4xl font-bold text-[#3D344A] tracking-wide">
-            Bibi's Robot Lab
-          </h1>
-          <p class="text-xl sm:text-2xl text-[#6E627D] font-semibold mt-1">
-            Hi! Let's play with Bibi! 👋
+    <section id="screen-home" class="w-full flex flex-col items-center gap-5 mt-2">
+      <div class="flex flex-col sm:flex-row items-center gap-4 bg-white border-4 border-[#FFE4B5] rounded-[2rem] px-6 py-4 shadow-md w-full max-w-3xl">
+        <div id="home-bibi-wrap" onclick="bibiSayHello()" class="cursor-pointer shrink-0 transition-transform hover:scale-105"></div>
+        <div class="text-center sm:text-left flex-1">
+          <h1 class="text-2xl sm:text-4xl font-bold text-[#3D344A]">Bibi's Robot Lab</h1>
+          <p class="text-base sm:text-xl text-[#6E627D] font-semibold mt-1">
+            23 Brain Games! Go from <span class="text-[#52B788]">Easy</span> → <span class="text-[#4EA8DE]">Intermediate</span> → <span class="text-[#9B7EDE]">Advanced</span>!
           </p>
         </div>
       </div>
 
-      <!-- 3 Giant Game Cards -->
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-5 w-full mt-2">
-        <!-- Card 1: Sort & Stack -->
-        <button onclick="startSortGame()" class="btn-bubbly btn-coral text-white rounded-[2rem] p-6 flex flex-col items-center justify-center gap-3 min-h-[170px] sm:min-h-[210px]">
-          <div class="text-6xl sm:text-7xl drop-shadow-sm">🍓</div>
-          <div class="text-2xl sm:text-3xl font-bold leading-tight">Sort &amp; Stack</div>
-          <div class="bg-white/25 px-3 py-1 rounded-full text-sm sm:text-base font-semibold">Make a Chart!</div>
-        </button>
+      <!-- Category Filter Pills -->
+      <div class="flex flex-wrap items-center justify-center gap-2 w-full">
+        <button onclick="filterGames('all')" id="filter-all" class="btn-bubbly btn-coral text-white font-bold px-4 py-2 rounded-full text-sm sm:text-base">All (23)</button>
+        <button onclick="filterGames('logic')" id="filter-logic" class="btn-bubbly btn-white text-[#3D344A] font-bold px-4 py-2 rounded-full text-sm sm:text-base border-2 border-[#EFE6D5]">🧩 Logic</button>
+        <button onclick="filterGames('math')" id="filter-math" class="btn-bubbly btn-white text-[#3D344A] font-bold px-4 py-2 rounded-full text-sm sm:text-base border-2 border-[#EFE6D5]">🔢 Math</button>
+        <button onclick="filterGames('language')" id="filter-language" class="btn-bubbly btn-white text-[#3D344A] font-bold px-4 py-2 rounded-full text-sm sm:text-base border-2 border-[#EFE6D5]">📖 Language</button>
+        <button onclick="filterGames('memory')" id="filter-memory" class="btn-bubbly btn-white text-[#3D344A] font-bold px-4 py-2 rounded-full text-sm sm:text-base border-2 border-[#EFE6D5]">🧠 Memory</button>
+        <button onclick="filterGames('patterns')" id="filter-patterns" class="btn-bubbly btn-white text-[#3D344A] font-bold px-4 py-2 rounded-full text-sm sm:text-base border-2 border-[#EFE6D5]">🎨 Patterns</button>
+      </div>
 
-        <!-- Card 2: Silly Story -->
-        <button onclick="startStoryGame()" class="btn-bubbly btn-sunny text-[#3D344A] rounded-[2rem] p-6 flex flex-col items-center justify-center gap-3 min-h-[170px] sm:min-h-[210px]">
-          <div class="text-6xl sm:text-7xl drop-shadow-sm">📖</div>
-          <div class="text-2xl sm:text-3xl font-bold leading-tight">Silly Story</div>
-          <div class="bg-white/45 px-3 py-1 rounded-full text-sm sm:text-base font-semibold">Guess the Word!</div>
-        </button>
-
-        <!-- Card 3: Guide Bibi -->
-        <button onclick="startGridGame()" class="btn-bubbly btn-sky text-white rounded-[2rem] p-6 flex flex-col items-center justify-center gap-3 min-h-[170px] sm:min-h-[210px]">
-          <div class="text-6xl sm:text-7xl drop-shadow-sm">🤖</div>
-          <div class="text-2xl sm:text-3xl font-bold leading-tight">Guide Bibi</div>
-          <div class="bg-white/25 px-3 py-1 rounded-full text-sm sm:text-base font-semibold">Get the Cupcake!</div>
-        </button>
+      <!-- 23 Game Cards Grid -->
+      <div id="games-grid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4 w-full">
+        <!-- Populated by JS -->
       </div>
     </section>
 
-    <!-- ==================== GAME 1: SORT & STACK ==================== -->
-    <section id="screen-sort" class="hidden w-full flex flex-col items-center gap-4">
+    <!-- ==================== UNIFIED GAME STAGE ==================== -->
+    <section id="screen-game" class="hidden w-full max-w-3xl flex flex-col items-center gap-4 mt-2">
+      <!-- Difficulty & Progress Bar -->
+      <div class="w-full flex flex-wrap items-center justify-between gap-2 bg-white border-4 border-[#EFE6D5] rounded-3xl px-4 py-2.5 shadow-sm">
+        <div class="flex items-center gap-2">
+          <span id="game-title-badge" class="font-bold text-lg sm:text-xl text-[#3D344A]">Game</span>
+          <span id="game-cat-badge" class="text-xs sm:text-sm font-bold px-2.5 py-0.5 rounded-full bg-[#FFF3CD] text-[#3D344A]">Logic</span>
+        </div>
+        <!-- Difficulty Selector -->
+        <div class="flex items-center gap-1.5">
+          <button onclick="setDifficulty(0)" id="diff-btn-0" class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition">🌱 Easy</button>
+          <button onclick="setDifficulty(1)" id="diff-btn-1" class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition">🚀 Interm.</button>
+          <button onclick="setDifficulty(2)" id="diff-btn-2" class="px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition">🏆 Adv.</button>
+        </div>
+      </div>
+
       <!-- Bibi & Speech Bubble -->
-      <div class="flex items-center justify-center gap-4 w-full max-w-2xl">
-        <div id="sort-bibi-wrap" class="w-20 h-20 sm:w-24 sm:h-24 shrink-0"></div>
-        <div id="sort-message" class="bg-white border-4 border-[#FFE4B5] rounded-3xl px-5 py-3 text-xl sm:text-2xl font-bold text-[#3D344A] shadow-sm flex-1 text-center">
-          Put the snack in its basket!
+      <div class="flex items-center justify-center gap-3 w-full">
+        <div id="game-bibi-wrap" class="w-16 h-16 sm:w-20 sm:h-20 shrink-0"></div>
+        <div id="game-message" class="bg-white border-4 border-[#FFE4B5] rounded-3xl px-4 py-3 text-lg sm:text-2xl font-bold text-[#3D344A] shadow-sm flex-1 text-center">
+          Let's play!
         </div>
       </div>
 
-      <!-- Current Fruit Stage OR Celebration Button -->
-      <div id="sort-stage" class="h-32 sm:h-36 flex flex-col items-center justify-center">
-        <div id="sort-current-item" class="text-7xl sm:text-8xl drop-shadow-md animate-pop-in">🍓</div>
-        <div id="sort-progress" class="text-base sm:text-lg font-bold text-[#8A7D9B] mt-1">1 of 8</div>
-      </div>
-
-      <div id="sort-win-controls" class="hidden h-32 sm:h-36 flex flex-col items-center justify-center gap-2">
-        <button onclick="startSortGame()" class="btn-bubbly btn-mint text-white text-2xl sm:text-3xl font-bold px-8 py-4 rounded-3xl flex items-center gap-3">
-          <span>🔄</span> Play Again!
-        </button>
-      </div>
-
-      <!-- 3 Bar Chart Columns & Baskets -->
-      <div class="grid grid-cols-3 gap-3 sm:gap-6 w-full max-w-2xl items-end mt-2">
-        <!-- Red Column -->
-        <div class="flex flex-col items-center gap-2">
-          <div id="col-red" class="w-full min-h-[160px] sm:min-h-[200px] bg-white/80 border-4 border-[#FFAD9F] rounded-3xl p-2 flex flex-col-reverse items-center justify-start gap-1">
-            <!-- Stacked strawberries appear here -->
-          </div>
-          <button id="basket-red" onclick="handleBasketTap('red')" class="btn-bubbly btn-coral w-full py-4 sm:py-5 rounded-3xl text-white flex flex-col items-center justify-center gap-1">
-            <span class="text-3xl sm:text-4xl">🍓</span>
-            <span class="text-lg sm:text-xl font-bold">Red</span>
-          </button>
-        </div>
-
-        <!-- Yellow Column -->
-        <div class="flex flex-col items-center gap-2">
-          <div id="col-yellow" class="w-full min-h-[160px] sm:min-h-[200px] bg-white/80 border-4 border-[#FFE299] rounded-3xl p-2 flex flex-col-reverse items-center justify-start gap-1">
-            <!-- Stacked bananas appear here -->
-          </div>
-          <button id="basket-yellow" onclick="handleBasketTap('yellow')" class="btn-bubbly btn-sunny w-full py-4 sm:py-5 rounded-3xl text-[#3D344A] flex flex-col items-center justify-center gap-1">
-            <span class="text-3xl sm:text-4xl">🍌</span>
-            <span class="text-lg sm:text-xl font-bold">Yellow</span>
-          </button>
-        </div>
-
-        <!-- Blue Column -->
-        <div class="flex flex-col items-center gap-2">
-          <div id="col-blue" class="w-full min-h-[160px] sm:min-h-[200px] bg-white/80 border-4 border-[#A2D2FF] rounded-3xl p-2 flex flex-col-reverse items-center justify-start gap-1">
-            <!-- Stacked blueberries appear here -->
-          </div>
-          <button id="basket-blue" onclick="handleBasketTap('blue')" class="btn-bubbly btn-sky w-full py-4 sm:py-5 rounded-3xl text-white flex flex-col items-center justify-center gap-1">
-            <span class="text-3xl sm:text-4xl">🫐</span>
-            <span class="text-lg sm:text-xl font-bold">Blue</span>
-          </button>
-        </div>
-      </div>
-    </section>
-
-    <!-- ==================== GAME 2: SILLY STORY ==================== -->
-    <section id="screen-story" class="hidden w-full flex flex-col items-center gap-5">
-      <!-- Bibi & Reaction -->
-      <div class="flex items-center justify-center gap-4 w-full max-w-2xl">
-        <div id="story-bibi-wrap" class="w-20 h-20 sm:w-24 sm:h-24 shrink-0"></div>
-        <div id="story-reaction" class="bg-white border-4 border-[#FFE4B5] rounded-3xl px-5 py-3 text-xl sm:text-2xl font-bold text-[#3D344A] shadow-sm flex-1 text-center">
-          What word comes next?
-        </div>
-      </div>
-
-      <!-- Story Card -->
-      <div class="w-full max-w-2xl bg-white border-4 border-[#FFD166] rounded-[2rem] p-6 sm:p-8 shadow-md flex flex-col items-center text-center gap-4">
-        <div id="story-emoji-scene" class="text-6xl sm:text-7xl flex items-center justify-center gap-4">
-          🐶
-        </div>
-        <p id="story-sentence" class="text-2xl sm:text-4xl font-bold text-[#3D344A] leading-snug">
-          The little puppy jumped over the <span class="inline-block border-b-4 border-dashed border-[#FF7E67] px-4 text-[#FF7E67]">___</span>
-        </p>
-      </div>
-
-      <!-- 3 Word Choices -->
-      <div id="story-choices" class="grid grid-cols-3 gap-3 sm:gap-5 w-full max-w-2xl">
-        <!-- Populated dynamically -->
-      </div>
-
-      <!-- Next Story Button -->
-      <div id="story-next-wrap" class="hidden mt-1">
-        <button id="btn-next-story" onclick="nextStory()" class="btn-bubbly btn-mint text-white text-2xl sm:text-3xl font-bold px-8 py-4 rounded-3xl flex items-center gap-3">
-          <span>Next Story</span> <span>➡️</span>
-        </button>
-      </div>
-    </section>
-
-    <!-- ==================== GAME 3: GUIDE BIBI ==================== -->
-    <section id="screen-grid" class="hidden w-full flex flex-col items-center gap-4">
-      <!-- Bibi & Message -->
-      <div class="flex items-center justify-center gap-3 w-full max-w-2xl">
-        <div id="grid-bibi-wrap" class="w-16 h-16 sm:w-20 sm:h-20 shrink-0"></div>
-        <div id="grid-message" class="bg-white border-4 border-[#A2D2FF] rounded-3xl px-4 py-2.5 text-lg sm:text-2xl font-bold text-[#3D344A] shadow-sm flex-1 text-center">
-          Level 1: Tap arrows to get the cupcake! 🧁
-        </div>
-      </div>
-
-      <!-- 4x4 Grid Board -->
-      <div id="grid-board" class="grid grid-cols-4 gap-2 sm:gap-3 bg-[#E3F2FD] p-3 sm:p-4 rounded-[2rem] border-4 border-[#90CAF9] shadow-md w-full max-w-[340px] sm:max-w-[380px] aspect-square">
-        <!-- 16 tiles generated by JS -->
-      </div>
-
-      <!-- Bibi's Plan Tray -->
-      <div class="w-full max-w-xl bg-white border-4 border-[#E2D9C8] rounded-3xl px-4 py-3 flex flex-col items-center gap-2">
-        <div class="text-sm sm:text-base font-bold text-[#8A7D9B] uppercase tracking-wider">Bibi's Plan</div>
-        <div id="plan-tray" class="flex flex-wrap items-center justify-center gap-2 min-h-[48px]">
-          <span class="text-[#B8AEC5] text-lg font-semibold">Tap arrows below!</span>
-        </div>
-      </div>
-
-      <!-- Controls: 4 Arrows + GO + Clear -->
-      <div id="grid-controls" class="flex flex-col items-center gap-3 w-full max-w-xl">
-        <!-- Arrow Row -->
-        <div class="grid grid-cols-4 gap-3 w-full max-w-md">
-          <button onclick="addStep('up')" class="btn-bubbly btn-sky text-white text-3xl sm:text-4xl py-3 sm:py-4 rounded-3xl" aria-label="Up">⬆️</button>
-          <button onclick="addStep('down')" class="btn-bubbly btn-sky text-white text-3xl sm:text-4xl py-3 sm:py-4 rounded-3xl" aria-label="Down">⬇️</button>
-          <button onclick="addStep('left')" class="btn-bubbly btn-sky text-white text-3xl sm:text-4xl py-3 sm:py-4 rounded-3xl" aria-label="Left">⬅️</button>
-          <button onclick="addStep('right')" class="btn-bubbly btn-sky text-white text-3xl sm:text-4xl py-3 sm:py-4 rounded-3xl" aria-label="Right">➡️</button>
-        </div>
-
-        <!-- GO & Clear Row -->
-        <div class="flex items-center justify-center gap-4 w-full max-w-md">
-          <button id="btn-grid-go" onclick="runBibiPlan()" class="btn-bubbly btn-mint text-white text-2xl sm:text-3xl font-bold px-8 py-4 rounded-3xl flex-1 flex items-center justify-center gap-2">
-            <span>GO!</span> <span>▶️</span>
-          </button>
-          <button id="btn-grid-clear" onclick="clearPlan()" class="btn-bubbly btn-coral text-white text-xl sm:text-2xl font-bold px-6 py-4 rounded-3xl flex items-center justify-center gap-2">
-            <span>Clear</span> <span>🔄</span>
-          </button>
-        </div>
-      </div>
-
-      <!-- Level Win Button -->
-      <div id="grid-next-wrap" class="hidden mt-1">
-        <button id="btn-next-level" onclick="nextGridLevel()" class="btn-bubbly btn-sunny text-[#3D344A] text-2xl sm:text-3xl font-bold px-8 py-4 rounded-3xl flex items-center gap-3">
-          <span>Next Level</span> <span>➡️</span>
-        </button>
+      <!-- Dynamic Game Content Area -->
+      <div id="game-stage" class="w-full flex flex-col items-center gap-4">
+        <!-- Injected per game -->
       </div>
     </section>
 
   </main>
 
+  <!-- ==================== IQ & CAPABILITY REPORT MODAL ==================== -->
+  <div id="iq-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-[#FFFBF2] border-4 border-[#FFD166] rounded-[2rem] max-w-lg w-full p-6 shadow-2xl flex flex-col gap-4 animate-pop-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#3D344A] flex items-center gap-2">
+          <span>🧠</span> Brain Power Report
+        </h2>
+        <button onclick="closeIQModal()" class="btn-bubbly btn-coral text-white font-bold w-10 h-10 rounded-full text-xl flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="bg-white border-4 border-[#FFE4B5] rounded-3xl p-4 text-center">
+        <div class="text-sm font-bold text-[#8A7D9B] uppercase tracking-wider">Estimated Kid IQ Score</div>
+        <div id="modal-iq-score" class="text-5xl font-bold text-[#4EA8DE] my-1">100</div>
+        <div id="modal-iq-rank" class="text-lg font-bold text-[#52B788]">🌱 Curious Explorer</div>
+        <div class="text-xs text-[#8A7D9B] mt-1">Grows with every correct answer & harder level!</div>
+      </div>
+
+      <div id="capability-bars" class="flex flex-col gap-3">
+        <!-- Populated by JS -->
+      </div>
+
+      <div class="flex items-center justify-between gap-3 pt-2">
+        <button onclick="resetIQStats()" class="text-sm font-bold text-[#E05A43] underline cursor-pointer">Reset Progress</button>
+        <button onclick="closeIQModal()" class="btn-bubbly btn-mint text-white font-bold px-6 py-2.5 rounded-2xl text-lg">Keep Playing!</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     /* ============================================================
-       1. SOUND EFFECTS (Web Audio API) & VOICE (SpeechSynthesis)
+       1. SOUND & VOICE ENGINE
        ============================================================ */
     let soundEnabled = true;
     let audioCtx = null;
 
     function getAudioCtx() {
       if (!audioCtx) {
-        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
-        if (AudioContextClass) {
-          audioCtx = new AudioContextClass();
-        }
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
       }
-      if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
       return audioCtx;
     }
 
     function toggleSound() {
       soundEnabled = !soundEnabled;
       document.getElementById('sound-icon').textContent = soundEnabled ? '🔊' : '🔇';
-      document.getElementById('sound-label').textContent = soundEnabled ? 'Sound On' : 'Sound Off';
-      if (!soundEnabled && 'speechSynthesis' in window) {
-        window.speechSynthesis.cancel();
-      } else if (soundEnabled) {
-        playPop();
-      }
+      document.getElementById('sound-label').textContent = soundEnabled ? 'Sound' : 'Muted';
+      if (!soundEnabled && 'speechSynthesis' in window) window.speechSynthesis.cancel();
+      else if (soundEnabled) playPop();
     }
 
-    // Speak text gently using Web Speech API
     function speak(text) {
       if (!soundEnabled || !('speechSynthesis' in window)) return;
       try {
         window.speechSynthesis.cancel();
-        const utter = new SpeechSynthesisUtterance(text);
-        utter.rate = 0.95;
-        utter.pitch = 1.25; // Friendly, cheerful pitch
-        utter.volume = 1.0;
-        window.speechSynthesis.speak(utter);
-      } catch (e) {
-        // Ignore speech errors on unsupported browsers
-      }
+        const u = new SpeechSynthesisUtterance(text);
+        u.rate = 0.96;
+        u.pitch = 1.22;
+        window.speechSynthesis.speak(u);
+      } catch (e) {}
     }
 
-    // Soft bubbly pop sound
-    function playPop(freq = 520) {
+    function playPop(freq = 540) {
       if (!soundEnabled) return;
       const ctx = getAudioCtx();
       if (!ctx) return;
@@ -450,7 +269,7 @@
       osc.type = 'sine';
       osc.frequency.setValueAtTime(freq, ctx.currentTime);
       osc.frequency.exponentialRampToValueAtTime(freq * 1.4, ctx.currentTime + 0.09);
-      gain.gain.setValueAtTime(0.18, ctx.currentTime);
+      gain.gain.setValueAtTime(0.16, ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.12);
       osc.connect(gain);
       gain.connect(ctx.destination);
@@ -458,7 +277,6 @@
       osc.stop(ctx.currentTime + 0.13);
     }
 
-    // Gentle silly boing (never harsh!)
     function playBoing() {
       if (!soundEnabled) return;
       const ctx = getAudioCtx();
@@ -466,9 +284,9 @@
       const osc = ctx.createOscillator();
       const gain = ctx.createGain();
       osc.type = 'triangle';
-      osc.frequency.setValueAtTime(280, ctx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(190, ctx.currentTime + 0.18);
-      gain.gain.setValueAtTime(0.2, ctx.currentTime);
+      osc.frequency.setValueAtTime(270, ctx.currentTime);
+      osc.frequency.exponentialRampToValueAtTime(180, ctx.currentTime + 0.18);
+      gain.gain.setValueAtTime(0.18, ctx.currentTime);
       gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.22);
       osc.connect(gain);
       gain.connect(ctx.destination);
@@ -476,91 +294,73 @@
       osc.stop(ctx.currentTime + 0.23);
     }
 
-    // Cheerful celebration melody
     function playCelebrate() {
       if (!soundEnabled) return;
       const ctx = getAudioCtx();
       if (!ctx) return;
-      const notes = [523.25, 659.25, 783.99, 1046.50]; // C5, E5, G5, C6
-      notes.forEach((freq, i) => {
+      [523.25, 659.25, 783.99, 1046.50].forEach((freq, i) => {
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
         osc.type = 'sine';
-        const start = ctx.currentTime + i * 0.11;
+        const start = ctx.currentTime + i * 0.1;
         osc.frequency.setValueAtTime(freq, start);
-        gain.gain.setValueAtTime(0.18, start);
-        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.28);
+        gain.gain.setValueAtTime(0.16, start);
+        gain.gain.exponentialRampToValueAtTime(0.001, start + 0.25);
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start(start);
-        osc.stop(start + 0.3);
+        osc.stop(start + 0.28);
       });
     }
 
     /* ============================================================
-       2. BIBI THE ROBOT SVG GENERATOR & ANIMATIONS
+       2. BIBI SVG & CONFETTI
        ============================================================ */
-    function getBibiSVG(sizeClass = 'w-32 h-32', waving = false) {
+    function getBibiSVG(sizeClass = 'w-28 h-28', waving = false) {
       return `
         <svg viewBox="0 0 140 140" class="${sizeClass} animate-bibi-idle drop-shadow-md" xmlns="http://www.w3.org/2000/svg">
-          <!-- Antenna -->
           <line x1="70" y1="26" x2="70" y2="12" stroke="#5C5470" stroke-width="5" stroke-linecap="round"/>
           <circle cx="70" cy="10" r="8" fill="#FFD166" stroke="#5C5470" stroke-width="3"/>
-          <!-- Left Arm -->
           <path d="M 28 84 Q 12 90 16 106" fill="none" stroke="#4EA8DE" stroke-width="11" stroke-linecap="round"/>
-          <!-- Right Arm (Waving on Home Screen) -->
           <g class="${waving ? 'animate-bibi-wave' : ''}">
             <path d="M 112 84 Q 128 72 124 56" fill="none" stroke="#4EA8DE" stroke-width="11" stroke-linecap="round"/>
           </g>
-          <!-- Feet -->
           <rect x="44" y="114" width="18" height="14" rx="7" fill="#FF7E67" stroke="#5C5470" stroke-width="3"/>
           <rect x="78" y="114" width="18" height="14" rx="7" fill="#FF7E67" stroke="#5C5470" stroke-width="3"/>
-          <!-- Body -->
           <rect x="34" y="76" width="72" height="44" rx="20" fill="#52B788" stroke="#5C5470" stroke-width="4"/>
-          <!-- Heart on Belly -->
           <path d="M70 105 C70 105 56 96 56 89 C56 85 60 82 64 84 C67 85 70 89 70 89 C70 89 73 85 76 84 C80 82 84 85 84 89 C84 96 70 105 70 105 Z" fill="#FF7E67"/>
-          <!-- Head -->
           <rect x="28" y="24" width="84" height="60" rx="26" fill="#4EA8DE" stroke="#5C5470" stroke-width="4"/>
-          <!-- Face Screen -->
           <rect x="38" y="34" width="64" height="40" rx="16" fill="#FFFBF2"/>
-          <!-- Eyes -->
           <g class="animate-bibi-eye">
-            <circle cx="55" cy="52" r="6.5" fill="#3D344A"/>
-            <circle cx="57" cy="49.5" r="2.2" fill="#FFFFFF"/>
-            <circle cx="85" cy="52" r="6.5" fill="#3D344A"/>
-            <circle cx="87" cy="49.5" r="2.2" fill="#FFFFFF"/>
+            <circle cx="55" cy="52" r="6.5" fill="#3D344A"/><circle cx="57" cy="49.5" r="2.2" fill="#FFFFFF"/>
+            <circle cx="85" cy="52" r="6.5" fill="#3D344A"/><circle cx="87" cy="49.5" r="2.2" fill="#FFFFFF"/>
           </g>
-          <!-- Rosy Cheeks -->
           <circle cx="46" cy="60" r="4.5" fill="#FFAD9F" opacity="0.8"/>
           <circle cx="94" cy="60" r="4.5" fill="#FFAD9F" opacity="0.8"/>
-          <!-- Happy Smile -->
           <path d="M 61 60 Q 70 69 79 60" fill="none" stroke="#3D344A" stroke-width="3.5" stroke-linecap="round"/>
-        </svg>
-      `;
+        </svg>`;
     }
 
-    function animateBibi(wrapperId, animClass) {
-      const el = document.getElementById(wrapperId);
+    function animateBibi(animClass) {
+      const el = document.getElementById('game-bibi-wrap');
       if (!el) return;
       el.classList.remove('animate-bibi-wobble', 'animate-bibi-jump');
-      void el.offsetWidth; // trigger reflow
+      void el.offsetWidth;
       el.classList.add(animClass);
-      setTimeout(() => el.classList.remove(animClass), 1300);
+      setTimeout(() => el.classList.remove(animClass), 1100);
     }
 
     function bibiSayHello() {
       playPop(600);
-      animateBibi('home-bibi-wrap', 'animate-bibi-jump');
-      speak("Hi! I'm Bibi! Pick a game to play!");
+      const el = document.getElementById('home-bibi-wrap');
+      el.classList.add('animate-bibi-jump');
+      setTimeout(() => el.classList.remove('animate-bibi-jump'), 1000);
+      speak("Hi! I'm Bibi! Pick any of the 23 brain games to play!");
     }
 
-    /* ============================================================
-       3. CONFETTI CELEBRATION ENGINE
-       ============================================================ */
     const confettiCanvas = document.getElementById('confetti-canvas');
     const confettiCtx = confettiCanvas.getContext('2d');
-    let confettiParticles = [];
-    let confettiAnimId = null;
+    let confettiParticles = [], confettiAnimId = null;
 
     function resizeConfetti() {
       confettiCanvas.width = window.innerWidth;
@@ -571,20 +371,17 @@
 
     function launchConfetti() {
       const colors = ['#FF7E67', '#FFD166', '#4EA8DE', '#52B788', '#9B7EDE'];
-      confettiParticles = [];
-      for (let i = 0; i < 85; i++) {
-        confettiParticles.push({
-          x: window.innerWidth / 2 + (Math.random() - 0.5) * 200,
-          y: window.innerHeight / 2 - 60,
-          vx: (Math.random() - 0.5) * 14,
-          vy: (Math.random() - 0.85) * 16,
-          size: Math.random() * 10 + 7,
-          color: colors[Math.floor(Math.random() * colors.length)],
-          rot: Math.random() * 360,
-          vrot: (Math.random() - 0.5) * 12,
-          life: 100 + Math.random() * 40
-        });
-      }
+      confettiParticles = Array.from({ length: 75 }, () => ({
+        x: window.innerWidth / 2 + (Math.random() - 0.5) * 200,
+        y: window.innerHeight / 2 - 50,
+        vx: (Math.random() - 0.5) * 14,
+        vy: (Math.random() - 0.85) * 15,
+        size: Math.random() * 9 + 6,
+        color: colors[Math.floor(Math.random() * colors.length)],
+        rot: Math.random() * 360,
+        vrot: (Math.random() - 0.5) * 12,
+        life: 90 + Math.random() * 35
+      }));
       if (confettiAnimId) cancelAnimationFrame(confettiAnimId);
       updateConfetti();
     }
@@ -595,11 +392,7 @@
       for (const p of confettiParticles) {
         if (p.life > 0) {
           alive = true;
-          p.x += p.vx;
-          p.y += p.vy;
-          p.vy += 0.35; // gravity
-          p.rot += p.vrot;
-          p.life--;
+          p.x += p.vx; p.y += p.vy; p.vy += 0.35; p.rot += p.vrot; p.life--;
           confettiCtx.save();
           confettiCtx.translate(p.x, p.y);
           confettiCtx.rotate((p.rot * Math.PI) / 180);
@@ -608,482 +401,845 @@
           confettiCtx.restore();
         }
       }
-      if (alive) {
-        confettiAnimId = requestAnimationFrame(updateConfetti);
-      } else {
-        confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-      }
+      if (alive) confettiAnimId = requestAnimationFrame(updateConfetti);
+      else confettiCtx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
     }
 
     /* ============================================================
-       4. NAVIGATION
+       3. IQ & CAPABILITY SCORING SYSTEM
        ============================================================ */
-    const screens = ['screen-home', 'screen-sort', 'screen-story', 'screen-grid'];
+    const DEFAULT_STATS = {
+      iq: 100,
+      solved: 0,
+      caps: { logic: 10, math: 10, language: 10, memory: 10, patterns: 10 }
+    };
 
-    function showScreen(screenId) {
-      screens.forEach(id => {
-        document.getElementById(id).classList.toggle('hidden', id !== screenId);
+    let stats = JSON.parse(localStorage.getItem('bibi_iq_stats') || 'null') || JSON.parse(JSON.stringify(DEFAULT_STATS));
+
+    function saveStats() {
+      localStorage.setItem('bibi_iq_stats', JSON.stringify(stats));
+      document.getElementById('header-iq').textContent = stats.iq;
+    }
+
+    function awardCapability(category, difficultyIdx) {
+      const capGain = [2, 4, 7][difficultyIdx] || 2;
+      const iqGain = [1, 2, 3][difficultyIdx] || 1;
+      stats.caps[category] = Math.min(100, (stats.caps[category] || 10) + capGain);
+      stats.iq = Math.min(200, stats.iq + iqGain);
+      stats.solved++;
+      saveStats();
+    }
+
+    function getIQRank(iq) {
+      if (iq >= 160) return '🚀 Super Genius Inventor';
+      if (iq >= 140) return '🏆 Master Brainiac';
+      if (iq >= 125) return '🌟 Clever Problem Solver';
+      if (iq >= 110) return '🦊 Quick Thinker';
+      return '🌱 Curious Explorer';
+    }
+
+    function openIQModal() {
+      playPop(580);
+      document.getElementById('modal-iq-score').textContent = stats.iq;
+      document.getElementById('modal-iq-rank').textContent = getIQRank(stats.iq);
+
+      const capMeta = [
+        { key: 'logic', label: '🧩 Logic & Coding', color: 'bg-[#FF7E67]' },
+        { key: 'math', label: '🔢 Math & Numbers', color: 'bg-[#4EA8DE]' },
+        { key: 'language', label: '📖 Language & Reading', color: 'bg-[#FFD166]' },
+        { key: 'memory', label: '🧠 Memory & Focus', color: 'bg-[#52B788]' },
+        { key: 'patterns', label: '🎨 Patterns & Spatial', color: 'bg-[#9B7EDE]' }
+      ];
+
+      document.getElementById('capability-bars').innerHTML = capMeta.map(c => {
+        const val = stats.caps[c.key] || 10;
+        return `
+          <div class="bg-white rounded-2xl p-3 border-2 border-[#EFE6D5]">
+            <div class="flex justify-between font-bold text-sm sm:text-base mb-1">
+              <span>${c.label}</span>
+              <span>${val}%</span>
+            </div>
+            <div class="w-full bg-[#F2ECE1] h-3.5 rounded-full overflow-hidden">
+              <div class="${c.color} h-full rounded-full transition-all duration-500" style="width: ${val}%"></div>
+            </div>
+          </div>`;
+      }).join('');
+
+      document.getElementById('iq-modal').classList.remove('hidden');
+    }
+
+    function closeIQModal() {
+      playPop(440);
+      document.getElementById('iq-modal').classList.add('hidden');
+    }
+
+    function resetIQStats() {
+      stats = JSON.parse(JSON.stringify(DEFAULT_STATS));
+      saveStats();
+      openIQModal();
+    }
+
+    /* ============================================================
+       4. 23 GAMES REGISTRY
+       ============================================================ */
+    const GAMES = [
+      { id: 'sort', title: 'Sort & Stack', icon: '🍓', cat: 'logic', color: 'btn-coral text-white', desc: 'Make a chart!' },
+      { id: 'story', title: 'Silly Story', icon: '📖', cat: 'language', color: 'btn-sunny text-[#3D344A]', desc: 'Guess the word!' },
+      { id: 'grid', title: 'Guide Bibi', icon: '🤖', cat: 'logic', color: 'btn-sky text-white', desc: 'Get the cupcake!' },
+      { id: 'pattern', title: 'Pattern Train', icon: '🚂', cat: 'patterns', color: 'btn-purple text-white', desc: 'What comes next?' },
+      { id: 'count', title: 'Count Stars', icon: '⭐', cat: 'math', color: 'btn-mint text-white', desc: 'How many?' },
+      { id: 'memory', title: 'Memory Flip', icon: '🃏', cat: 'memory', color: 'btn-coral text-white', desc: 'Match pairs!' },
+      { id: 'odd', title: 'Odd One Out', icon: '🧐', cat: 'logic', color: 'btn-sunny text-[#3D344A]', desc: 'Spot the different!' },
+      { id: 'rhyme', title: 'Rhyme Time', icon: '🎵', cat: 'language', color: 'btn-sky text-white', desc: 'Sound alike!' },
+      { id: 'shape', title: 'Shape Builder', icon: '🔷', cat: 'patterns', color: 'btn-purple text-white', desc: 'Know your shapes!' },
+      { id: 'add', title: 'Math Kitchen', icon: '🍕', cat: 'math', color: 'btn-mint text-white', desc: 'Add snacks!' },
+      { id: 'simon', title: 'Color Simon', icon: '🌈', cat: 'memory', color: 'btn-coral text-white', desc: 'Repeat colors!' },
+      { id: 'animal', title: 'Animal Homes', icon: '🐾', cat: 'language', color: 'btn-sunny text-[#3D344A]', desc: 'Where do they live?' },
+      { id: 'compare', title: 'Bigger Number', icon: '⚖️', cat: 'math', color: 'btn-sky text-white', desc: 'Which is more?' },
+      { id: 'mirror', title: 'Mirror Match', icon: '🪞', cat: 'patterns', color: 'btn-purple text-white', desc: 'Find exact twin!' },
+      { id: 'missing', title: 'Missing Letter', icon: '🔤', cat: 'language', color: 'btn-mint text-white', desc: 'Spell the word!' },
+      { id: 'order', title: 'Order Up', icon: '📶', cat: 'logic', color: 'btn-coral text-white', desc: 'Smallest to biggest!' },
+      { id: 'shadow', title: 'Shadow Match', icon: '👤', cat: 'patterns', color: 'btn-sunny text-[#3D344A]', desc: 'Whose shadow?' },
+      { id: 'sub', title: 'Snack Takeaway', icon: '🍪', cat: 'math', color: 'btn-sky text-white', desc: 'Subtract!' },
+      { id: 'colormix', title: 'Color Mixer', icon: '🎨', cat: 'logic', color: 'btn-purple text-white', desc: 'Mix paints!' },
+      { id: 'clock', title: 'Clock Time', icon: '⏰', cat: 'math', color: 'btn-mint text-white', desc: 'Tell the time!' },
+      { id: 'scramble', title: 'Word Scramble', icon: '🧩', cat: 'language', color: 'btn-coral text-white', desc: 'Unscramble!' },
+      { id: 'spotdiff', title: 'Spot Difference', icon: '🔍', cat: 'memory', color: 'btn-sunny text-[#3D344A]', desc: 'Find the imposter!' },
+      { id: 'numpat', title: 'Number Jump', icon: '🐸', cat: 'math', color: 'btn-sky text-white', desc: 'Skip counting!' }
+    ];
+
+    let currentFilter = 'all';
+    let currentGame = null;
+    let currentDiff = 0; // 0 = Easy, 1 = Intermediate, 2 = Advanced
+
+    function renderHomeGrid() {
+      const grid = document.getElementById('games-grid');
+      const list = currentFilter === 'all' ? GAMES : GAMES.filter(g => g.cat === currentFilter);
+      grid.innerHTML = list.map(g => `
+        <button onclick="launchGame('${g.id}')" class="btn-bubbly ${g.color} rounded-[1.75rem] p-4 flex flex-col items-center justify-center gap-2 min-h-[145px] text-center">
+          <div class="text-5xl drop-shadow-sm">${g.icon}</div>
+          <div class="text-lg sm:text-xl font-bold leading-tight">${g.title}</div>
+          <div class="bg-black/10 px-2.5 py-0.5 rounded-full text-xs font-semibold">${g.desc}</div>
+        </button>
+      `).join('');
+    }
+
+    function filterGames(cat) {
+      playPop(500);
+      currentFilter = cat;
+      ['all', 'logic', 'math', 'language', 'memory', 'patterns'].forEach(c => {
+        const btn = document.getElementById(`filter-${c}`);
+        if (c === cat) {
+          btn.className = 'btn-bubbly btn-coral text-white font-bold px-4 py-2 rounded-full text-sm sm:text-base';
+        } else {
+          btn.className = 'btn-bubbly btn-white text-[#3D344A] font-bold px-4 py-2 rounded-full text-sm sm:text-base border-2 border-[#EFE6D5]';
+        }
       });
-      const isHome = screenId === 'screen-home';
-      document.getElementById('btn-home').classList.toggle('hidden', isHome);
-      document.getElementById('home-spacer').classList.toggle('hidden', !isHome);
+      renderHomeGrid();
     }
 
     function goHome() {
       playPop(440);
       if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-      showScreen('screen-home');
+      document.getElementById('screen-game').classList.add('hidden');
+      document.getElementById('screen-home').classList.remove('hidden');
+      document.getElementById('btn-home').classList.add('hidden');
+      document.getElementById('home-spacer').classList.remove('hidden');
     }
 
-    /* ============================================================
-       5. MINI-GAME 1: SORT & STACK (DATA SCIENCE)
-       ============================================================ */
-    const FRUITS = [
-      { color: 'red', emoji: '🍓', name: 'strawberry' },
-      { color: 'yellow', emoji: '🍌', name: 'banana' },
-      { color: 'blue', emoji: '🫐', name: 'blueberry' }
-    ];
-    let sortQueue = [];
-    let sortIndex = 0;
-    let sortCounts = { red: 0, yellow: 0, blue: 0 };
-    let sortDone = false;
-
-    function startSortGame() {
+    function launchGame(gameId, diff = 0) {
       playPop(550);
-      showScreen('screen-sort');
-      document.getElementById('sort-bibi-wrap').innerHTML = getBibiSVG('w-full h-full');
+      currentGame = GAMES.find(g => g.id === gameId);
+      currentDiff = diff;
+      document.getElementById('screen-home').classList.add('hidden');
+      document.getElementById('screen-game').classList.remove('hidden');
+      document.getElementById('btn-home').classList.remove('hidden');
+      document.getElementById('home-spacer').classList.add('hidden');
 
-      // Generate 8 random fruits (ensure at least 1 of each for a fun chart)
-      sortQueue = [FRUITS[0], FRUITS[1], FRUITS[2]];
-      for (let i = 0; i < 5; i++) {
-        sortQueue.push(FRUITS[Math.floor(Math.random() * FRUITS.length)]);
-      }
-      // Shuffle queue
-      sortQueue.sort(() => Math.random() - 0.5);
+      document.getElementById('game-bibi-wrap').innerHTML = getBibiSVG('w-full h-full');
+      document.getElementById('game-title-badge').textContent = `${currentGame.icon} ${currentGame.title}`;
+      document.getElementById('game-cat-badge').textContent = currentGame.cat.toUpperCase();
 
-      sortIndex = 0;
-      sortCounts = { red: 0, yellow: 0, blue: 0 };
-      sortDone = false;
-
-      // Reset columns
-      ['red', 'yellow', 'blue'].forEach(c => {
-        const col = document.getElementById(`col-${c}`);
-        col.innerHTML = '';
-        col.classList.remove('winner-glow');
-      });
-
-      document.getElementById('sort-stage').classList.remove('hidden');
-      document.getElementById('sort-win-controls').classList.add('hidden');
-      showCurrentFruit();
-      speak("Let's sort the snacks! Tap the matching color basket!");
+      updateDiffButtons();
+      startCurrentGame();
     }
 
-    function showCurrentFruit() {
-      const item = sortQueue[sortIndex];
-      const el = document.getElementById('sort-current-item');
-      el.textContent = item.emoji;
-      el.classList.remove('animate-pop-in');
-      void el.offsetWidth;
-      el.classList.add('animate-pop-in');
-      document.getElementById('sort-progress').textContent = `${sortIndex + 1} of ${sortQueue.length}`;
-      document.getElementById('sort-message').textContent = `Where does the ${item.name} go?`;
+    function setDifficulty(d) {
+      playPop(520);
+      currentDiff = d;
+      updateDiffButtons();
+      startCurrentGame();
     }
 
-    function handleBasketTap(color) {
-      if (sortDone) return;
-      const current = sortQueue[sortIndex];
-
-      if (color === current.color) {
-        // Correct!
-        playPop(640 + sortCounts[color] * 50);
-        sortCounts[color]++;
-        const col = document.getElementById(`col-${color}`);
-        const chip = document.createElement('div');
-        chip.className = 'text-3xl sm:text-4xl animate-pop-in leading-none';
-        chip.textContent = current.emoji;
-        col.appendChild(chip);
-
-        animateBibi('sort-bibi-wrap', 'animate-bibi-jump');
-        sortIndex++;
-
-        if (sortIndex >= sortQueue.length) {
-          finishSortGame();
-        } else {
-          showCurrentFruit();
-        }
-      } else {
-        // Gentle encouragement
-        playBoing();
-        const basket = document.getElementById(`basket-${color}`);
-        basket.classList.remove('animate-wiggle');
-        void basket.offsetWidth;
-        basket.classList.add('animate-wiggle');
-        const msg = `Try the ${current.color} basket!`;
-        document.getElementById('sort-message').textContent = msg;
-        speak(msg);
+    function updateDiffButtons() {
+      const styles = [
+        'bg-[#52B788] text-white',
+        'bg-[#4EA8DE] text-white',
+        'bg-[#9B7EDE] text-white'
+      ];
+      for (let i = 0; i < 3; i++) {
+        const b = document.getElementById(`diff-btn-${i}`);
+        b.className = `px-3 py-1 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer ${i === currentDiff ? styles[i] : 'bg-[#F2ECE1] text-[#6E627D]'}`;
       }
     }
 
-    function finishSortGame() {
-      sortDone = true;
+    function setMsg(txt, doSpeak = true) {
+      document.getElementById('game-message').textContent = txt;
+      if (doSpeak) speak(txt);
+    }
+
+    function handleWin(msg) {
       playCelebrate();
       launchConfetti();
+      animateBibi('animate-bibi-jump');
+      awardCapability(currentGame.cat, currentDiff);
+      setMsg(msg, true);
 
-      // Find which color(s) have the most
-      const maxVal = Math.max(sortCounts.red, sortCounts.yellow, sortCounts.blue);
-      const winners = [];
-      ['red', 'yellow', 'blue'].forEach(c => {
-        if (sortCounts[c] === maxVal) {
-          document.getElementById(`col-${c}`).classList.add('winner-glow');
-          winners.push(c);
-        }
-      });
+      const stage = document.getElementById('game-stage');
+      const nextDiffBtn = currentDiff < 2
+        ? `<button onclick="setDifficulty(${currentDiff + 1})" class="btn-bubbly btn-purple text-white text-xl font-bold px-6 py-3 rounded-2xl">Try ${currentDiff === 0 ? 'Intermediate 🚀' : 'Advanced 🏆'}</button>`
+        : '';
 
-      const winText = winners.length === 1
-        ? `Yay! You made a chart! ${winners[0].toUpperCase()} has the most!`
-        : `Yay! You made a chart! It's a tie at the top!`;
-
-      document.getElementById('sort-message').textContent = winText;
-      document.getElementById('sort-stage').classList.add('hidden');
-      document.getElementById('sort-win-controls').classList.remove('hidden');
-      speak(winText);
+      const winBar = document.createElement('div');
+      winBar.className = 'flex flex-wrap items-center justify-center gap-3 mt-2 animate-pop-in';
+      winBar.innerHTML = `
+        <button onclick="startCurrentGame()" class="btn-bubbly btn-mint text-white text-xl font-bold px-6 py-3 rounded-2xl">🔄 Play Again</button>
+        ${nextDiffBtn}
+      `;
+      stage.appendChild(winBar);
     }
 
-    /* ============================================================
-       6. MINI-GAME 2: SILLY STORY (LLM / NEXT-WORD PREDICTION)
-       ============================================================ */
-    const STORIES = [
-      {
-        scene: '🐶',
-        prefix: 'The little puppy jumped over the',
-        choices: [
-          { word: 'Log', emoji: '🪵', silly: false },
-          { word: 'Bed', emoji: '🛏️', silly: false },
-          { word: 'Spaceship', emoji: '🛸', silly: true }
-        ]
-      },
-      {
-        scene: '🐒',
-        prefix: 'The hungry monkey ate a big',
-        choices: [
-          { word: 'Banana', emoji: '🍌', silly: false },
-          { word: 'Apple', emoji: '🍎', silly: false },
-          { word: 'Shoe', emoji: '👟', silly: true }
-        ]
-      },
-      {
-        scene: '🐠',
-        prefix: 'The tiny fish swam in the',
-        choices: [
-          { word: 'Ocean', emoji: '🌊', silly: false },
-          { word: 'Bathtub', emoji: '🛁', silly: false },
-          { word: 'Cloud', emoji: '☁️', silly: true }
-        ]
-      },
-      {
-        scene: '🐱',
-        prefix: 'The sleepy cat took a nap on the',
-        choices: [
-          { word: 'Sofa', emoji: '🛋️', silly: false },
-          { word: 'Basket', emoji: '🧺', silly: false },
-          { word: 'Guitar', emoji: '🎸', silly: true }
-        ]
-      },
-      {
-        scene: '🦆',
-        prefix: 'The happy duck splashed in the',
-        choices: [
-          { word: 'Puddle', emoji: '💧', silly: false },
-          { word: 'Pool', emoji: '🏊', silly: false },
-          { word: 'Cake', emoji: '🎂', silly: true }
-        ]
-      }
-    ];
-
-    let storyIdx = 0;
-
-    function startStoryGame() {
-      playPop(550);
-      showScreen('screen-story');
-      document.getElementById('story-bibi-wrap').innerHTML = getBibiSVG('w-full h-full');
-      storyIdx = 0;
-      loadStory();
-    }
-
-    function loadStory() {
-      const s = STORIES[storyIdx];
-      document.getElementById('story-emoji-scene').innerHTML = `<span>${s.scene}</span>`;
-      document.getElementById('story-sentence').innerHTML =
-        `${s.prefix} <span class="inline-block border-b-4 border-dashed border-[#FF7E67] px-4 text-[#FF7E67]">___</span>`;
-      document.getElementById('story-reaction').textContent = 'What word comes next?';
-      document.getElementById('story-next-wrap').classList.add('hidden');
-
-      const choicesWrap = document.getElementById('story-choices');
-      choicesWrap.innerHTML = '';
-      const btnStyles = ['btn-sky text-white', 'btn-mint text-white', 'btn-purple text-white'];
-
-      s.choices.forEach((c, idx) => {
-        const btn = document.createElement('button');
-        btn.className = `btn-bubbly ${btnStyles[idx]} rounded-3xl p-4 sm:p-5 flex flex-col items-center justify-center gap-2`;
-        btn.innerHTML = `
-          <span class="text-4xl sm:text-5xl">${c.emoji}</span>
-          <span class="text-xl sm:text-2xl font-bold">${c.word}</span>
-        `;
-        btn.onclick = () => pickStoryWord(c);
-        choicesWrap.appendChild(btn);
-      });
-
-      speak(`${s.prefix}... what comes next?`);
-    }
-
-    function pickStoryWord(choice) {
-      const s = STORIES[storyIdx];
-      document.getElementById('story-emoji-scene').innerHTML =
-        `<span>${s.scene}</span> <span class="text-4xl">✨</span> <span class="animate-pop-in">${choice.emoji}</span>`;
-
-      document.getElementById('story-sentence').innerHTML =
-        `${s.prefix} <span class="text-[#FF7E67] underline decoration-wavy">${choice.word}!</span>`;
-
-      const fullSentence = `${s.prefix} ${choice.word}!`;
-
-      if (choice.silly) {
-        playBoing();
-        animateBibi('story-bibi-wrap', 'animate-bibi-wobble');
-        document.getElementById('story-reaction').textContent = "Haha! That's a silly robot guess! 🤖😂";
-        speak(`${fullSentence} Haha! That's a silly robot guess!`);
-      } else {
-        playPop(700);
-        animateBibi('story-bibi-wrap', 'animate-bibi-jump');
-        document.getElementById('story-reaction').textContent = "Great guess! That makes sense! 🌟";
-        speak(`${fullSentence} Great guess!`);
-      }
-
-      const nextBtn = document.getElementById('btn-next-story');
-      if (storyIdx === STORIES.length - 1) {
-        nextBtn.innerHTML = `<span>Play Again</span> <span>🔄</span>`;
-      } else {
-        nextBtn.innerHTML = `<span>Next Story</span> <span>➡️</span>`;
-      }
-      document.getElementById('story-next-wrap').classList.remove('hidden');
-    }
-
-    function nextStory() {
-      playPop(520);
-      storyIdx = (storyIdx + 1) % STORIES.length;
-      loadStory();
-    }
-
-    /* ============================================================
-       7. MINI-GAME 3: GUIDE BIBI (BUILDING AI / ALGORITHMS)
-       ============================================================ */
-    const GRID_LEVELS = [
-      {
-        title: 'Level 1',
-        start: { r: 2, c: 0 },
-        goal: { r: 2, c: 3 },
-        puddles: [{ r: 1, c: 1 }]
-      },
-      {
-        title: 'Level 2',
-        start: { r: 3, c: 0 },
-        goal: { r: 1, c: 2 },
-        puddles: [{ r: 2, c: 1 }]
-      },
-      {
-        title: 'Level 3',
-        start: { r: 3, c: 0 },
-        goal: { r: 0, c: 3 },
-        puddles: [{ r: 2, c: 1 }, { r: 1, c: 2 }]
-      }
-    ];
-
-    const DIR_ICONS = { up: '⬆️', down: '⬇️', left: '⬅️', right: '➡️' };
-    let currentLevelIdx = 0;
-    let bibiPos = { r: 0, c: 0 };
-    let planSteps = [];
-    let isRunningPlan = false;
-
-    function startGridGame() {
-      playPop(550);
-      showScreen('screen-grid');
-      document.getElementById('grid-bibi-wrap').innerHTML = getBibiSVG('w-full h-full');
-      currentLevelIdx = 0;
-      loadGridLevel();
-    }
-
-    function loadGridLevel() {
-      const lvl = GRID_LEVELS[currentLevelIdx];
-      bibiPos = { ...lvl.start };
-      planSteps = [];
-      isRunningPlan = false;
-
-      document.getElementById('grid-message').textContent = `${lvl.title}: Tap arrows to get the cupcake! 🧁`;
-      document.getElementById('grid-controls').classList.remove('hidden');
-      document.getElementById('grid-next-wrap').classList.add('hidden');
-      renderPlanTray();
-      renderGridBoard();
-      speak(`${lvl.title}. Tap the arrows to guide Bibi to the cupcake!`);
-    }
-
-    function renderGridBoard() {
-      const lvl = GRID_LEVELS[currentLevelIdx];
-      const board = document.getElementById('grid-board');
-      board.innerHTML = '';
-
-      for (let r = 0; r < 4; r++) {
-        for (let c = 0; c < 4; c++) {
-          const tile = document.createElement('div');
-          const isBibi = bibiPos.r === r && bibiPos.c === c;
-          const isGoal = lvl.goal.r === r && lvl.goal.c === c;
-          const isPuddle = lvl.puddles.some(p => p.r === r && p.c === c);
-
-          let bg = 'bg-white';
-          if (isGoal) bg = 'bg-[#FFF3CD]';
-          if (isPuddle) bg = 'bg-[#D0EBFF]';
-
-          tile.className = `${bg} rounded-2xl flex items-center justify-center text-4xl sm:text-5xl shadow-inner border-2 border-[#BBDEFB] relative`;
-
-          if (isBibi) {
-            tile.innerHTML = `<div class="w-12 h-12 sm:w-14 sm:h-14">${getBibiSVG('w-full h-full')}</div>`;
-          } else if (isGoal) {
-            tile.textContent = '🧁';
-          } else if (isPuddle) {
-            tile.textContent = '💧';
-          }
-
-          board.appendChild(tile);
-        }
-      }
-    }
-
-    function addStep(dir) {
-      if (isRunningPlan || planSteps.length >= 8) return;
-      playPop(500 + planSteps.length * 35);
-      planSteps.push(dir);
-      renderPlanTray();
-    }
-
-    function clearPlan() {
-      if (isRunningPlan) return;
-      playPop(400);
-      planSteps = [];
-      const lvl = GRID_LEVELS[currentLevelIdx];
-      bibiPos = { ...lvl.start };
-      renderPlanTray();
-      renderGridBoard();
-      document.getElementById('grid-message').textContent = `${lvl.title}: Tap arrows to get the cupcake! 🧁`;
-    }
-
-    function renderPlanTray(activeIndex = -1) {
-      const tray = document.getElementById('plan-tray');
-      if (planSteps.length === 0) {
-        tray.innerHTML = `<span class="text-[#B8AEC5] text-lg font-semibold">Tap arrows below!</span>`;
-        return;
-      }
-      tray.innerHTML = '';
-      planSteps.forEach((dir, idx) => {
-        const badge = document.createElement('div');
-        const highlight = idx === activeIndex ? 'ring-4 ring-[#FFD166] scale-110 bg-[#FFF3CD]' : 'bg-[#F3F8FF]';
-        badge.className = `${highlight} text-2xl sm:text-3xl w-11 h-11 sm:w-12 sm:h-12 rounded-2xl flex items-center justify-center border-2 border-[#A2D2FF] transition-transform`;
-        badge.textContent = DIR_ICONS[dir];
-        tray.appendChild(badge);
-      });
-    }
-
-    async function runBibiPlan() {
-      if (isRunningPlan) return;
-      if (planSteps.length === 0) {
-        playBoing();
-        speak("Tap some arrows first!");
-        return;
-      }
-
-      isRunningPlan = true;
-      const lvl = GRID_LEVELS[currentLevelIdx];
-      bibiPos = { ...lvl.start };
-      renderGridBoard();
-
-      for (let i = 0; i < planSteps.length; i++) {
-        renderPlanTray(i);
-        await sleep(420);
-
-        const dir = planSteps[i];
-        let nextR = bibiPos.r;
-        let nextC = bibiPos.c;
-        if (dir === 'up') nextR--;
-        if (dir === 'down') nextR++;
-        if (dir === 'left') nextC--;
-        if (dir === 'right') nextC++;
-
-        // Check bounds or puddle
-        const outOfBounds = nextR < 0 || nextR > 3 || nextC < 0 || nextC > 3;
-        const hitPuddle = lvl.puddles.some(p => p.r === nextR && p.c === nextC);
-
-        if (outOfBounds || hitPuddle) {
-          playBoing();
-          animateBibi('grid-bibi-wrap', 'animate-bibi-wobble');
-          const msg = hitPuddle ? "Splash! Oops! Let's fix the steps! 💧" : "Bump! Oops! Let's fix the steps!";
-          document.getElementById('grid-message').textContent = msg;
-          speak("Oops! Let's fix the steps!");
-          isRunningPlan = false;
-          renderPlanTray(-1);
-          return;
-        }
-
-        // Valid move
-        bibiPos = { r: nextR, c: nextC };
-        playPop(580);
-        renderGridBoard();
-
-        // Check goal
-        if (bibiPos.r === lvl.goal.r && bibiPos.c === lvl.goal.c) {
-          await sleep(250);
-          playCelebrate();
-          launchConfetti();
-          animateBibi('grid-bibi-wrap', 'animate-bibi-jump');
-          document.getElementById('grid-message').textContent = "Yay! You trained Bibi! 🧁🎉";
-          speak("Yay! You trained Bibi!");
-
-          document.getElementById('grid-controls').classList.add('hidden');
-          const nextBtn = document.getElementById('btn-next-level');
-          if (currentLevelIdx === GRID_LEVELS.length - 1) {
-            nextBtn.innerHTML = `<span>Play Again</span> <span>🔄</span>`;
-          } else {
-            nextBtn.innerHTML = `<span>Next Level</span> <span>➡️</span>`;
-          }
-          document.getElementById('grid-next-wrap').classList.remove('hidden');
-          isRunningPlan = false;
-          renderPlanTray(-1);
-          return;
-        }
-      }
-
-      // Stopped short of cupcake
-      await sleep(300);
+    function handleWrong(msg = "Oops! Try another one!") {
       playBoing();
-      animateBibi('grid-bibi-wrap', 'animate-bibi-wobble');
-      document.getElementById('grid-message').textContent = "Almost! Let's add more steps!";
-      speak("Oops! Let's fix the steps!");
-      isRunningPlan = false;
-      renderPlanTray(-1);
+      animateBibi('animate-bibi-wobble');
+      setMsg(msg, true);
     }
 
-    function nextGridLevel() {
-      playPop(520);
-      currentLevelIdx = (currentLevelIdx + 1) % GRID_LEVELS.length;
-      loadGridLevel();
+    function shuffle(arr) {
+      return [...arr].sort(() => Math.random() - 0.5);
     }
 
-    function sleep(ms) {
-      return new Promise(resolve => setTimeout(resolve, ms));
+    function randInt(min, max) {
+      return Math.floor(Math.random() * (max - min + 1)) + min;
     }
 
     /* ============================================================
-       8. INITIALIZATION
+       5. GAME IMPLEMENTATIONS (ALL 23 GAMES)
+       ============================================================ */
+    function startCurrentGame() {
+      const runners = {
+        sort: runSort, story: runStory, grid: runGrid, pattern: runPattern,
+        count: runCount, memory: runMemory, odd: runOdd, rhyme: runRhyme,
+        shape: runShape, add: runAdd, simon: runSimon, animal: runAnimal,
+        compare: runCompare, mirror: runMirror, missing: runMissing, order: runOrder,
+        shadow: runShadow, sub: runSub, colormix: runColorMix, clock: runClock,
+        scramble: runScramble, spotdiff: runSpotDiff, numpat: runNumPat
+      };
+      runners[currentGame.id]();
+    }
+
+    /* --- 1. SORT & STACK --- */
+    function runSort() {
+      const allFruits = [
+        { color: 'red', emoji: '🍓', name: 'strawberry', btn: 'btn-coral text-white', border: 'border-[#FFAD9F]' },
+        { color: 'yellow', emoji: '🍌', name: 'banana', btn: 'btn-sunny text-[#3D344A]', border: 'border-[#FFE299]' },
+        { color: 'blue', emoji: '🫐', name: 'blueberry', btn: 'btn-sky text-white', border: 'border-[#A2D2FF]' },
+        { color: 'green', emoji: '🍏', name: 'apple', btn: 'btn-mint text-white', border: 'border-[#95D5B2]' }
+      ];
+      const activeFruits = currentDiff === 2 ? allFruits : allFruits.slice(0, 3);
+      const total = [6, 9, 12][currentDiff];
+      let queue = [...activeFruits];
+      while (queue.length < total) queue.push(activeFruits[randInt(0, activeFruits.length - 1)]);
+      queue = shuffle(queue);
+      let idx = 0, counts = {};
+      activeFruits.forEach(f => counts[f.color] = 0);
+
+      const stage = document.getElementById('game-stage');
+      stage.innerHTML = `
+        <div class="flex flex-col items-center">
+          <div id="sort-item" class="text-7xl animate-pop-in">${queue[0].emoji}</div>
+          <div id="sort-prog" class="font-bold text-[#8A7D9B]">1 of ${total}</div>
+        </div>
+        <div class="grid grid-cols-${activeFruits.length} gap-3 w-full items-end">
+          ${activeFruits.map(f => `
+            <div class="flex flex-col items-center gap-2">
+              <div id="scol-${f.color}" class="w-full min-h-[140px] bg-white/80 border-4 ${f.border} rounded-2xl p-2 flex flex-col-reverse items-center gap-1"></div>
+              <button onclick="window._sortTap('${f.color}')" class="btn-bubbly ${f.btn} w-full py-3 rounded-2xl font-bold text-lg flex flex-col items-center">
+                <span class="text-3xl">${f.emoji}</span><span>${f.color.toUpperCase()}</span>
+              </button>
+            </div>
+          `).join('')}
+        </div>`;
+      setMsg(`Where does the ${queue[0].name} go?`);
+
+      window._sortTap = (c) => {
+        if (idx >= total) return;
+        const cur = queue[idx];
+        if (c === cur.color) {
+          playPop(600 + counts[c] * 40);
+          counts[c]++;
+          document.getElementById(`scol-${c}`).innerHTML += `<div class="text-3xl animate-pop-in leading-none">${cur.emoji}</div>`;
+          idx++;
+          if (idx >= total) {
+            handleWin("Yay! You built a data chart!");
+          } else {
+            document.getElementById('sort-item').textContent = queue[idx].emoji;
+            document.getElementById('sort-prog').textContent = `${idx + 1} of ${total}`;
+            setMsg(`Where does the ${queue[idx].name} go?`, false);
+          }
+        } else {
+          handleWrong(`Try the ${cur.color} basket!`);
+        }
+      };
+    }
+
+    /* --- 2. SILLY STORY --- */
+    function runStory() {
+      const bank = [
+        [
+          { s: '🐶', p: 'The little puppy jumped over the', c: [{ w: 'Log', e: '🪵', ok: 1 }, { w: 'Bed', e: '🛏️', ok: 1 }, { w: 'Spaceship', e: '🛸', ok: 0 }] },
+          { s: '🐒', p: 'The hungry monkey ate a big', c: [{ w: 'Banana', e: '🍌', ok: 1 }, { w: 'Apple', e: '🍎', ok: 1 }, { w: 'Shoe', e: '👟', ok: 0 }] }
+        ],
+        [
+          { s: '🐠', p: 'The tiny fish swam in the', c: [{ w: 'Ocean', e: '🌊', ok: 1 }, { w: 'River', e: '🏞️', ok: 1 }, { w: 'Cloud', e: '☁️', ok: 0 }, { w: 'Toaster', e: '🍞', ok: 0 }] },
+          { s: '🐱', p: 'The sleepy cat napped on the', c: [{ w: 'Sofa', e: '🛋️', ok: 1 }, { w: 'Pillow', e: '🛌', ok: 1 }, { w: 'Guitar', e: '🎸', ok: 0 }, { w: 'Rocket', e: '🚀', ok: 0 }] }
+        ],
+        [
+          { s: '🦉', p: 'The wise owl hooted in the', c: [{ w: 'Forest', e: '🌲', ok: 1 }, { w: 'Tree', e: '🌳', ok: 1 }, { w: 'Bathtub', e: '🛁', ok: 0 }, { w: 'Volcano', e: '🌋', ok: 0 }] }
+        ]
+      ][currentDiff];
+      const item = bank[randInt(0, bank.length - 1)];
+      setMsg("What word makes sense next?");
+      document.getElementById('game-stage').innerHTML = `
+        <div class="w-full bg-white border-4 border-[#FFD166] rounded-3xl p-6 text-center">
+          <div class="text-6xl mb-3">${item.s}</div>
+          <p class="text-2xl sm:text-3xl font-bold">${item.p} <span class="text-[#FF7E67] underline">___</span></p>
+        </div>
+        <div class="grid grid-cols-2 sm:grid-cols-${item.c.length} gap-3 w-full">
+          ${shuffle(item.c).map(ch => `
+            <button onclick="window._storyPick('${ch.w}', ${ch.ok})" class="btn-bubbly btn-sky text-white rounded-2xl p-4 flex flex-col items-center gap-1">
+              <span class="text-4xl">${ch.e}</span><span class="text-xl font-bold">${ch.w}</span>
+            </button>
+          `).join('')}
+        </div>`;
+      window._storyPick = (w, ok) => {
+        if (ok) handleWin(`"${item.p} ${w}!" Great guess!`);
+        else handleWrong(`Haha! "${w}" is a silly robot guess!`);
+      };
+    }
+
+    /* --- 3. GUIDE BIBI --- */
+    function runGrid() {
+      const size = currentDiff === 2 ? 5 : 4;
+      const start = { r: size - 1, c: 0 };
+      const goal = { r: 0, c: size - 1 };
+      const puddles = currentDiff === 0 ? [{ r: 1, c: 1 }] : currentDiff === 1 ? [{ r: 2, c: 1 }, { r: 1, c: 2 }] : [{ r: 3, c: 1 }, { r: 2, c: 2 }, { r: 1, c: 3 }, { r: 1, c: 1 }];
+      let pos = { ...start }, steps = [], running = false;
+      const icons = { up: '⬆️', down: '⬇️', left: '⬅️', right: '➡️' };
+
+      function draw() {
+        let html = `<div class="grid grid-cols-${size} gap-2 bg-[#E3F2FD] p-3 rounded-3xl border-4 border-[#90CAF9] w-full max-w-[340px] aspect-square">`;
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            const isB = pos.r === r && pos.c === c, isG = goal.r === r && goal.c === c, isP = puddles.some(p => p.r === r && p.c === c);
+            html += `<div class="${isG ? 'bg-[#FFF3CD]' : isP ? 'bg-[#D0EBFF]' : 'bg-white'} rounded-xl flex items-center justify-center text-3xl border-2 border-[#BBDEFB]">
+              ${isB ? getBibiSVG('w-10 h-10') : isG ? '🧁' : isP ? '💧' : ''}
+            </div>`;
+          }
+        }
+        html += `</div>
+          <div class="w-full bg-white border-4 border-[#E2D9C8] rounded-2xl p-2 flex flex-wrap justify-center gap-1.5 min-h-[48px]">
+            ${steps.length ? steps.map(s => `<span class="text-2xl bg-[#F3F8FF] px-2 py-1 rounded-xl border border-[#A2D2FF]">${icons[s]}</span>`).join('') : '<span class="text-[#B8AEC5] font-bold">Tap arrows below!</span>'}
+          </div>
+          <div class="grid grid-cols-4 gap-2 w-full max-w-md">
+            <button onclick="window._gAdd('up')" class="btn-bubbly btn-sky text-white text-3xl py-3 rounded-2xl">⬆️</button>
+            <button onclick="window._gAdd('down')" class="btn-bubbly btn-sky text-white text-3xl py-3 rounded-2xl">⬇️</button>
+            <button onclick="window._gAdd('left')" class="btn-bubbly btn-sky text-white text-3xl py-3 rounded-2xl">⬅️</button>
+            <button onclick="window._gAdd('right')" class="btn-bubbly btn-sky text-white text-3xl py-3 rounded-2xl">➡️</button>
+          </div>
+          <div class="flex gap-3 w-full max-w-md">
+            <button onclick="window._gGo()" class="btn-bubbly btn-mint text-white text-2xl font-bold py-3 rounded-2xl flex-1">GO! ▶️</button>
+            <button onclick="window._gClr()" class="btn-bubbly btn-coral text-white text-xl font-bold px-5 py-3 rounded-2xl">Clear 🔄</button>
+          </div>`;
+        document.getElementById('game-stage').innerHTML = html;
+      }
+
+      setMsg("Guide Bibi to the cupcake! 🧁");
+      draw();
+
+      window._gAdd = (d) => { if (!running && steps.length < 10) { playPop(520); steps.push(d); draw(); } };
+      window._gClr = () => { if (!running) { playPop(400); steps = []; pos = { ...start }; draw(); } };
+      window._gGo = async () => {
+        if (running || !steps.length) return;
+        running = true; pos = { ...start }; draw();
+        for (const d of steps) {
+          await new Promise(r => setTimeout(r, 380));
+          let nr = pos.r + (d === 'up' ? -1 : d === 'down' ? 1 : 0);
+          let nc = pos.c + (d === 'left' ? -1 : d === 'right' ? 1 : 0);
+          if (nr < 0 || nr >= size || nc < 0 || nc >= size || puddles.some(p => p.r === nr && p.c === nc)) {
+            running = false; handleWrong("Splash or bump! Let's fix the steps!"); return;
+          }
+          pos = { r: nr, c: nc }; playPop(580); draw();
+          if (pos.r === goal.r && pos.c === goal.c) {
+            running = false; handleWin("Yay! You guided Bibi to the cupcake!"); return;
+          }
+        }
+        running = false; handleWrong("Almost! Add more steps!");
+      };
+    }
+
+    /* --- 4. PATTERN TRAIN --- */
+    function runPattern() {
+      const sets = [
+        [['🍎', '🍌', '🍎', '🍌', '🍎'], '🍌', ['🍌', '🍎', '🍇']],
+        [['⭐', '⭐', '🌙', '⭐', '⭐'], '🌙', ['🌙', '⭐', '☀️']],
+        [['🐶', '🐱', '🐭', '🐶', '🐱'], '🐭', ['🐭', '🐶', '🐸', '🐱']]
+      ];
+      const [seq, ans, opts] = sets[currentDiff];
+      setMsg("What comes next in the pattern?");
+      document.getElementById('game-stage').innerHTML = `
+        <div class="bg-white border-4 border-[#9B7EDE] rounded-3xl p-5 flex flex-wrap items-center justify-center gap-3 text-5xl w-full">
+          ${seq.map(x => `<span>${x}</span>`).join('')}
+          <span class="border-4 border-dashed border-[#FF7E67] rounded-2xl px-4 py-1 text-[#FF7E67]">?</span>
+        </div>
+        <div class="grid grid-cols-${opts.length} gap-4 w-full max-w-md">
+          ${shuffle(opts).map(o => `<button onclick="window._pat('${o}','${ans}')" class="btn-bubbly btn-sunny text-5xl py-5 rounded-3xl">${o}</button>`).join('')}
+        </div>`;
+      window._pat = (o, a) => o === a ? handleWin("Awesome pattern skills!") : handleWrong("Look closely at the pattern!");
+    }
+
+    /* --- 5. COUNT STARS --- */
+    function runCount() {
+      const n = currentDiff === 0 ? randInt(2, 5) : currentDiff === 1 ? randInt(6, 10) : randInt(11, 16);
+      const emojis = ['⭐', '🦋', '🍓', '🐝'][randInt(0, 3)];
+      const opts = shuffle([n, n + 1, Math.max(1, n - 1), ...(currentDiff > 0 ? [n + 2] : [])]);
+      setMsg(`Count the ${emojis}! How many are there?`);
+      document.getElementById('game-stage').innerHTML = `
+        <div class="bg-white border-4 border-[#52B788] rounded-3xl p-6 flex flex-wrap items-center justify-center gap-3 text-5xl w-full">
+          ${Array(n).fill(emojis).map(e => `<span class="animate-pop-in">${e}</span>`).join('')}
+        </div>
+        <div class="grid grid-cols-${opts.length} gap-3 w-full max-w-md">
+          ${opts.map(o => `<button onclick="window._cnt(${o},${n})" class="btn-bubbly btn-sky text-white text-3xl font-bold py-5 rounded-3xl">${o}</button>`).join('')}
+        </div>`;
+      window._cnt = (o, a) => o === a ? handleWin(`Yes! There are ${a}!`) : handleWrong("Count them one by one!");
+    }
+
+    /* --- 6. MEMORY FLIP --- */
+    function runMemory() {
+      const pairsCount = [2, 3, 4][currentDiff];
+      const pool = shuffle(['🐶', '🐱', '🐸', '🦊', '🐼', '🦁']).slice(0, pairsCount);
+      const cards = shuffle([...pool, ...pool]).map((e, i) => ({ id: i, e, open: false, done: false }));
+      let flipped = [], lock = false;
+
+      function draw() {
+        document.getElementById('game-stage').innerHTML = `
+          <div class="grid grid-cols-${pairsCount === 2 ? 2 : pairsCount === 3 ? 3 : 4} gap-3 w-full max-w-md">
+            ${cards.map(c => `
+              <button onclick="window._mem(${c.id})" class="btn-bubbly ${c.open || c.done ? 'btn-white border-4 border-[#52B788]' : 'btn-purple text-white'} h-24 sm:h-28 rounded-3xl text-5xl flex items-center justify-center">
+                ${c.open || c.done ? c.e : '❓'}
+              </button>
+            `).join('')}
+          </div>`;
+      }
+      setMsg("Find all the matching pairs!");
+      draw();
+
+      window._mem = (id) => {
+        if (lock) return;
+        const c = cards[id];
+        if (c.open || c.done) return;
+        playPop(560);
+        c.open = true;
+        flipped.push(c);
+        draw();
+        if (flipped.length === 2) {
+          lock = true;
+          if (flipped[0].e === flipped[1].e) {
+            flipped[0].done = flipped[1].done = true;
+            flipped = []; lock = false;
+            playPop(720);
+            draw();
+            if (cards.every(x => x.done)) handleWin("Super memory! You matched them all!");
+          } else {
+            setTimeout(() => {
+              flipped[0].open = flipped[1].open = false;
+              flipped = []; lock = false;
+              playBoing();
+              draw();
+            }, 650);
+          }
+        }
+      };
+    }
+
+    /* --- 7. ODD ONE OUT --- */
+    function runOdd() {
+      const sets = [
+        { items: ['🍎', '🍌', '🍇', '🚗'], odd: '🚗', msg: 'Which one is NOT a fruit?' },
+        { items: ['🐶', '🐱', '🐭', '🌲'], odd: '🌲', msg: 'Which one is NOT an animal?' },
+        { items: ['🔺', '🟦', '🟣', '🍌'], odd: '🍌', msg: 'Which one is NOT a shape?' }
+      ];
+      const s = sets[currentDiff];
+      setMsg(s.msg);
+      document.getElementById('game-stage').innerHTML = `
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 w-full max-w-lg">
+          ${shuffle(s.items).map(i => `<button onclick="window._odd('${i}','${s.odd}')" class="btn-bubbly btn-white border-4 border-[#FFD166] text-6xl py-6 rounded-3xl">${i}</button>`).join('')}
+        </div>`;
+      window._odd = (i, a) => i === a ? handleWin("Eagle eyes! You found it!") : handleWrong("Look for the one that doesn't belong!");
+    }
+
+    /* --- 8. RHYME TIME --- */
+    function runRhyme() {
+      const sets = [
+        { w: 'CAT 🐱', ans: 'HAT 🎩', opts: ['HAT 🎩', 'DOG 🐶', 'BUS 🚌'] },
+        { w: 'FROG 🐸', ans: 'LOG 🪵', opts: ['LOG 🪵', 'FISH 🐟', 'CUP 🥤', 'SUN ☀️'] },
+        { w: 'STAR ⭐', ans: 'CAR 🚗', opts: ['CAR 🚗', 'MOON 🌙', 'TREE 🌳', 'BOOK 📖'] }
+      ];
+      const s = sets[currentDiff];
+      setMsg(`Which word rhymes with ${s.w}?`);
+      document.getElementById('game-stage').innerHTML = `
+        <div class="bg-white border-4 border-[#4EA8DE] rounded-3xl px-8 py-5 text-4xl font-bold">${s.w}</div>
+        <div class="grid grid-cols-1 sm:grid-cols-${s.opts.length} gap-3 w-full">
+          ${shuffle(s.opts).map(o => `<button onclick="window._rhy('${o}','${s.ans}')" class="btn-bubbly btn-mint text-white text-2xl font-bold py-5 rounded-3xl">${o}</button>`).join('')}
+        </div>`;
+      window._rhy = (o, a) => o === a ? handleWin(`Yes! ${s.w} and ${a} rhyme!`) : handleWrong("Listen to the ending sound!");
+    }
+
+    /* --- 9. SHAPE BUILDER --- */
+    function runShape() {
+      const sets = [
+        { q: 'Tap the Circle!', ans: '⭕', opts: ['⭕', '🟦', '🔺'] },
+        { q: 'Which shape has 3 sides?', ans: '🔺', opts: ['🔺', '🟦', '⭕', '⭐'] },
+        { q: 'Which shape has 4 equal sides?', ans: '🟦', opts: ['🟦', '🔺', '⭕', '🌙'] }
+      ];
+      const s = sets[currentDiff];
+      setMsg(s.q);
+      document.getElementById('game-stage').innerHTML = `
+        <div class="grid grid-cols-${s.opts.length} gap-4 w-full max-w-lg">
+          ${shuffle(s.opts).map(o => `<button onclick="window._shp('${o}','${s.ans}')" class="btn-bubbly btn-white border-4 border-[#9B7EDE] text-6xl py-6 rounded-3xl">${o}</button>`).join('')}
+        </div>`;
+      window._shp = (o, a) => o === a ? handleWin("Great shape knowledge!") : handleWrong("Try counting the sides!");
+    }
+
+    /* --- 10. MATH KITCHEN (ADDITION) --- */
+    function runAdd() {
+      const max = [4, 7, 10][currentDiff];
+      const a = randInt(1, max), b = randInt(1, max), ans = a + b;
+      const opts = shuffle([ans, ans + 1, Math.max(1, ans - 1), ...(currentDiff > 0 ? [ans + 2] : [])]);
+      setMsg(`How many pizzas in total? ${a} + ${b} = ?`);
+      document.getElementById('game-stage').innerHTML = `
+        <div class="bg-white border-4 border-[#FF7E67] rounded-3xl p-5 text-3xl sm:text-4xl font-bold flex flex-wrap items-center justify-center gap-3 w-full">
+          <span>${'🍕'.repeat(a)}</span><span class="text-[#FF7E67]">+</span><span>${'🍕'.repeat(b)}</span><span>= ?</span>
+        </div>
+        <div class="grid grid-cols-${opts.length} gap-3 w-full max-w-md">
+          ${opts.map(o => `<button onclick="window._add(${o},${ans})" class="btn-bubbly btn-sunny text-3xl font-bold py-5 rounded-3xl">${o}</button>`).join('')}
+        </div>`;
+      window._add = (o, a) => o === a ? handleWin(`Yum! ${a} pizzas!`) : handleWrong("Count all the pizzas together!");
+    }
+
+    /* --- 11. COLOR SIMON --- */
+    function runSimon() {
+      const colors = [
+        { id: 'red', cls: 'btn-coral', label: '🍓' },
+        { id: 'yellow', cls: 'btn-sunny', label: '🌟' },
+        { id: 'blue', cls: 'btn-sky', label: '🫐' },
+        { id: 'green', cls: 'btn-mint', label: '🍏' }
+      ];
+      const len = [2, 3, 4][currentDiff];
+      const seq = Array.from({ length: len }, () => colors[randInt(0, 3)].id);
+      let userIdx = 0, playing = true;
+
+      document.getElementById('game-stage').innerHTML = `
+        <div class="grid grid-cols-2 gap-4 w-full max-w-sm">
+          ${colors.map(c => `<button id="sim-${c.id}" onclick="window._sim('${c.id}')" class="btn-bubbly ${c.cls} text-5xl py-8 rounded-3xl transition-transform">${c.label}</button>`).join('')}
+        </div>`;
+      setMsg("Watch the colors light up!");
+
+      (async () => {
+        for (const id of seq) {
+          await new Promise(r => setTimeout(r, 450));
+          const el = document.getElementById(`sim-${id}`);
+          if (!el) return;
+          el.classList.add('winner-glow');
+          playPop(600);
+          await new Promise(r => setTimeout(r, 400));
+          el.classList.remove('winner-glow');
+        }
+        playing = false;
+        setMsg("Now tap the same order!");
+      })();
+
+      window._sim = (id) => {
+        if (playing) return;
+        if (id === seq[userIdx]) {
+          playPop(650 + userIdx * 50);
+          userIdx++;
+          if (userIdx >= seq.length) handleWin("Amazing memory! You got the whole sequence!");
+        } else {
+          handleWrong("Oops! Watch the pattern again!");
+          userIdx = 0;
+        }
+      };
+    }
+
+    /* --- 12. ANIMAL HOMES --- */
+    function runAnimal() {
+      const sets = [
+        { q: 'Where does a Fish 🐟 live?', ans: 'Ocean 🌊', opts: ['Ocean 🌊', 'Tree 🌳', 'Desert 🏜️'] },
+        { q: 'Where does a Bird 🐦 live?', ans: 'Nest 🪺', opts: ['Nest 🪺', 'Cave 🕳️', 'Ocean 🌊', 'Igloo 🧊'] },
+        { q: 'Where does a Polar Bear 🐻‍❄️ live?', ans: 'Ice & Snow ❄️', opts: ['Ice & Snow ❄️', 'Jungle 🌴', 'Desert 🏜️', 'Pond 🪷'] }
+      ];
+      const s = sets[currentDiff];
+      setMsg(s.q);
+      document.getElementById('game-stage').innerHTML = `
+        <div class="grid grid-cols-1 sm:grid-cols-${s.opts.length} gap-3 w-full">
+          ${shuffle(s.opts).map(o => `<button onclick="window._ani('${o}','${s.ans}')" class="btn-bubbly btn-sky text-white text-2xl font-bold py-5 rounded-3xl">${o}</button>`).join('')}
+        </div>`;
+      window._ani = (o, a) => o === a ? handleWin(`Yes! ${a} is its home!`) : handleWrong("Think about where that animal likes to be!");
+    }
+
+    /* --- 13. BIGGER NUMBER --- */
+    function runCompare() {
+      const max = [9, 25, 99][currentDiff];
+      let a = randInt(1, max), b = randInt(1, max);
+      if (a === b) b = a + 1;
+      const ans = Math.max(a, b);
+      setMsg("Tap the BIGGER number!");
+      document.getElementById('game-stage').innerHTML = `
+        <div class="grid grid-cols-2 gap-6 w-full max-w-md">
+          <button onclick="window._cmp(${a},${ans})" class="btn-bubbly btn-coral text-white text-5xl font-bold py-10 rounded-3xl">${a}</button>
+          <button onclick="window._cmp(${b},${ans})" class="btn-bubbly btn-purple text-white text-5xl font-bold py-10 rounded-3xl">${b}</button>
+        </div>`;
+      window._cmp = (v, ans) => v === ans ? handleWin(`Yes! ${ans} is bigger!`) : handleWrong("Which number is worth more?");
+    }
+
+    /* --- 14. MIRROR MATCH --- */
+    function runMirror() {
+      const target = ['🌟', '🍀', '🎈', '💎'];
+      const wrong1 = ['🌟', '🎈', '🍀', '💎'];
+      const wrong2 = ['🍀', '🌟', '🎈', '💎'];
+      const opts = shuffle([
+        { g: target, ok: true },
+        { g: wrong1, ok: false },
+        ...(currentDiff > 0 ? [{ g: wrong2, ok: false }] : [])
+      ]);
+      setMsg("Find the EXACT matching twin!");
+      document.getElementById('game-stage').innerHTML = `
+        <div class="bg-white border-4 border-[#9B7EDE] rounded-3xl p-4 grid grid-cols-2 gap-2 text-4xl">
+          ${target.map(x => `<span>${x}</span>`).join('')}
+        </div>
+        <div class="grid grid-cols-${opts.length} gap-4 w-full max-w-lg">
+          ${opts.map(o => `
+            <button onclick="window._mir(${o.ok})" class="btn-bubbly btn-white border-4 border-[#E2D9C8] rounded-3xl p-4 grid grid-cols-2 gap-2 text-3xl">
+              ${o.g.map(x => `<span>${x}</span>`).join('')}
+            </button>
+          `).join('')}
+        </div>`;
+      window._mir = (ok) => ok ? handleWin("Perfect match!") : handleWrong("Check the positions carefully!");
+    }
+
+    /* --- 15. MISSING LETTER --- */
+    function runMissing() {
+      const sets = [
+        { word: 'C _ T 🐱', ans: 'A', opts: ['A', 'O', 'E'] },
+        { word: 'D _ G 🐶', ans: 'O', opts: ['O', 'I', 'U', 'A'] },
+        { word: 'S T _ R ⭐', ans: 'A', opts: ['A', 'E', 'I', 'O'] }
+      ];
+      const s = sets[currentDiff];
+      setMsg("Pick the missing letter!");
+      document.getElementById('game-stage').innerHTML = `
+        <div class="bg-white border-4 border-[#52B788] rounded-3xl px-8 py-6 text-4xl sm:text-5xl font-bold tracking-widest">${s.word}</div>
+        <div class="grid grid-cols-${s.opts.length} gap-3 w-full max-w-md">
+          ${shuffle(s.opts).map(o => `<button onclick="window._mis('${o}','${s.ans}')" class="btn-bubbly btn-sunny text-3xl font-bold py-5 rounded-3xl">${o}</button>`).join('')}
+        </div>`;
+      window._mis = (o, a) => o === a ? handleWin("Super spelling!") : handleWrong("Sound out the word!");
+    }
+
+    /* --- 16. ORDER UP --- */
+    function runOrder() {
+      const count = [3, 4, 5][currentDiff];
+      const nums = [];
+      while (nums.length < count) {
+        const n = randInt(1, currentDiff === 0 ? 9 : 30);
+        if (!nums.includes(n)) nums.push(n);
+      }
+      const sorted = [...nums].sort((a, b) => a - b);
+      let idx = 0;
+
+      setMsg("Tap the numbers from SMALLEST to BIGGEST!");
+      document.getElementById('game-stage').innerHTML = `
+        <div id="ord-tray" class="flex gap-2 min-h-[52px] items-center justify-center"></div>
+        <div class="flex flex-wrap justify-center gap-3">
+          ${shuffle(nums).map(n => `<button id="ord-${n}" onclick="window._ord(${n})" class="btn-bubbly btn-sky text-white text-3xl font-bold w-20 h-20 rounded-3xl">${n}</button>`).join('')}
+        </div>`;
+
+      window._ord = (n) => {
+        if (n === sorted[idx]) {
+          playPop(560 + idx * 50);
+          document.getElementById(`ord-${n}`).classList.add('opacity-30', 'pointer-events-none');
+          document.getElementById('ord-tray').innerHTML += `<span class="bg-[#52B788] text-white font-bold text-2xl px-4 py-2 rounded-2xl animate-pop-in">${n}</span>`;
+          idx++;
+          if (idx >= sorted.length) handleWin("Awesome! Perfectly in order!");
+        } else {
+          handleWrong(`Find the smallest number left!`);
+        }
+      };
+    }
+
+    /* --- 17. SHADOW MATCH --- */
+    function runShadow() {
+      const sets = [
+        { target: '🦖', opts: ['🦖', '🦋', '🚗'] },
+        { target: '🦋', opts: ['🦋', '🐝', '🦅', '🦇'] },
+        { target: '🚀', opts: ['🚀', '✈️', '🛸', '🚁'] }
+      ];
+      const s = sets[currentDiff];
+      setMsg("Whose shadow is this?");
+      document.getElementById('game-stage').innerHTML = `
+        <div class="bg-white border-4 border-[#FFD166] rounded-3xl p-6 text-7xl shadow-silhouette">${s.target}</div>
+        <div class="grid grid-cols-${s.opts.length} gap-3 w-full max-w-lg">
+          ${shuffle(s.opts).map(o => `<button onclick="window._shd('${o}','${s.target}')" class="btn-bubbly btn-white border-4 border-[#E2D9C8] text-5xl py-5 rounded-3xl">${o}</button>`).join('')}
+        </div>`;
+      window._shd = (o, a) => o === a ? handleWin("You matched the shadow!") : handleWrong("Look at the outline shape!");
+    }
+
+    /* --- 18. SNACK TAKEAWAY (SUBTRACTION) --- */
+    function runSub() {
+      const a = randInt(3, [6, 10, 15][currentDiff]);
+      const b = randInt(1, a - 1);
+      const ans = a - b;
+      const opts = shuffle([ans, ans + 1, Math.max(0, ans - 1), ...(currentDiff > 0 ? [ans + 2] : [])]);
+      setMsg(`Bibi ate ${b} cookies! How many are left? ${a} - ${b} = ?`);
+      document.getElementById('game-stage').innerHTML = `
+        <div class="bg-white border-4 border-[#4EA8DE] rounded-3xl p-5 text-3xl sm:text-4xl font-bold flex items-center justify-center gap-4">
+          <span>${'🍪'.repeat(a)}</span><span class="text-[#FF7E67]">- ${b} = ?</span>
+        </div>
+        <div class="grid grid-cols-${opts.length} gap-3 w-full max-w-md">
+          ${opts.map(o => `<button onclick="window._sub(${o},${ans})" class="btn-bubbly btn-mint text-white text-3xl font-bold py-5 rounded-3xl">${o}</button>`).join('')}
+        </div>`;
+      window._sub = (o, a) => o === a ? handleWin(`Yes! ${a} cookies left!`) : handleWrong("Try counting backwards!");
+    }
+
+    /* --- 19. COLOR MIXER --- */
+    function runColorMix() {
+      const sets = [
+        { q: '🔴 Red + 🟡 Yellow = ?', ans: '🟠 Orange', opts: ['🟠 Orange', '🟢 Green', '🟣 Purple'] },
+        { q: '🔵 Blue + 🟡 Yellow = ?', ans: '🟢 Green', opts: ['🟢 Green', '🟠 Orange', '🟣 Purple', '🟤 Brown'] },
+        { q: '🔴 Red + 🔵 Blue = ?', ans: '🟣 Purple', opts: ['🟣 Purple', '🟢 Green', '🟠 Orange', '🟡 Yellow'] }
+      ];
+      const s = sets[currentDiff];
+      setMsg(s.q);
+      document.getElementById('game-stage').innerHTML = `
+        <div class="bg-white border-4 border-[#9B7EDE] rounded-3xl px-8 py-6 text-3xl sm:text-4xl font-bold">${s.q}</div>
+        <div class="grid grid-cols-1 sm:grid-cols-${s.opts.length} gap-3 w-full">
+          ${shuffle(s.opts).map(o => `<button onclick="window._mix('${o}','${s.ans}')" class="btn-bubbly btn-white border-4 border-[#E2D9C8] text-2xl font-bold py-5 rounded-3xl">${o}</button>`).join('')}
+        </div>`;
+      window._mix = (o, a) => o === a ? handleWin(`Yes! It makes ${a}!`) : handleWrong("Think about mixing paint!");
+    }
+
+    /* --- 20. CLOCK TIME --- */
+    function runClock() {
+      const sets = [
+        { c: '🕒', ans: '3:00', opts: ['3:00', '6:00', '12:00'] },
+        { c: '🕘', ans: '9:00', opts: ['9:00', '3:00', '6:00', '12:00'] },
+        { c: '🕧', ans: '12:30', opts: ['12:30', '6:00', '12:00', '3:30'] }
+      ];
+      const s = sets[currentDiff];
+      setMsg("What time does the clock show?");
+      document.getElementById('game-stage').innerHTML = `
+        <div class="bg-white border-4 border-[#52B788] rounded-3xl p-6 text-8xl">${s.c}</div>
+        <div class="grid grid-cols-${s.opts.length} gap-3 w-full max-w-lg">
+          ${shuffle(s.opts).map(o => `<button onclick="window._clk('${o}','${s.ans}')" class="btn-bubbly btn-sky text-white text-2xl font-bold py-5 rounded-3xl">${o}</button>`).join('')}
+        </div>`;
+      window._clk = (o, a) => o === a ? handleWin(`Yes! It's ${a}!`) : handleWrong("Look at the short and long hands!");
+    }
+
+    /* --- 21. WORD SCRAMBLE --- */
+    function runScramble() {
+      const words = [
+        { w: 'SUN', e: '☀️' },
+        { w: 'FROG', e: '🐸' },
+        { w: 'APPLE', e: '🍎' }
+      ];
+      const target = words[currentDiff];
+      const letters = shuffle(target.w.split('')).map((l, i) => ({ l, i, used: false }));
+      let built = '';
+
+      function draw() {
+        document.getElementById('game-stage').innerHTML = `
+          <div class="text-6xl">${target.e}</div>
+          <div class="bg-white border-4 border-[#FF7E67] rounded-3xl px-8 py-4 text-4xl font-bold tracking-widest min-h-[72px] flex items-center justify-center">
+            ${built || '___'}
+          </div>
+          <div class="flex flex-wrap justify-center gap-3">
+            ${letters.map(x => `<button onclick="window._scr(${x.i})" class="btn-bubbly ${x.used ? 'opacity-30 pointer-events-none bg-gray-200' : 'btn-sunny'} text-3xl font-bold w-16 h-16 rounded-2xl">${x.l}</button>`).join('')}
+          </div>
+          <button onclick="runScramble()" class="text-sm font-bold text-[#6E627D] underline cursor-pointer">Reset Letters</button>`;
+      }
+      setMsg("Tap the letters in order to spell the word!");
+      draw();
+
+      window._scr = (i) => {
+        const x = letters[i];
+        if (x.used) return;
+        playPop(580);
+        x.used = true;
+        built += x.l;
+        draw();
+        if (built.length === target.w.length) {
+          if (built === target.w) handleWin(`Awesome! You spelled ${target.w}!`);
+          else { handleWrong("Not quite! Let's try again!"); setTimeout(runScramble, 900); }
+        }
+      };
+    }
+
+    /* --- 22. SPOT THE DIFFERENCE --- */
+    function runSpotDiff() {
+      const size = [4, 9, 16][currentDiff];
+      const cols = [2, 3, 4][currentDiff];
+      const pairs = [['😀', '😎'], ['🍎', '🍅'], ['🐻', '🐨']];
+      const [main, diff] = pairs[currentDiff];
+      const diffIdx = randInt(0, size - 1);
+
+      setMsg("Find the ONE different emoji!");
+      document.getElementById('game-stage').innerHTML = `
+        <div class="grid grid-cols-${cols} gap-3 bg-white border-4 border-[#FFD166] p-4 rounded-3xl">
+          ${Array.from({ length: size }, (_, i) => `
+            <button onclick="window._spd(${i === diffIdx})" class="btn-bubbly bg-[#FFFBF2] border-2 border-[#EFE6D5] text-4xl sm:text-5xl w-16 h-16 sm:w-20 sm:h-20 rounded-2xl flex items-center justify-center">
+              ${i === diffIdx ? diff : main}
+            </button>
+          `).join('')}
+        </div>`;
+      window._spd = (ok) => ok ? handleWin("Super sharp eyes!") : handleWrong("Look closer, that one matches the others!");
+    }
+
+    /* --- 23. NUMBER JUMP --- */
+    function runNumPat() {
+      const step = [1, 2, 5][currentDiff];
+      const start = randInt(1, 5) * step;
+      const seq = [start, start + step, start + step * 2, start + step * 3];
+      const ans = start + step * 4;
+      const opts = shuffle([ans, ans + step, Math.max(1, ans - step), ...(currentDiff > 0 ? [ans + 1] : [])]);
+
+      setMsg(`Bibi is jumping by ${step}s! What number comes next?`);
+      document.getElementById('game-stage').innerHTML = `
+        <div class="bg-white border-4 border-[#4EA8DE] rounded-3xl p-5 flex flex-wrap items-center justify-center gap-3 text-3xl sm:text-4xl font-bold w-full">
+          ${seq.map(n => `<span class="bg-[#E3F2FD] px-4 py-2 rounded-2xl">${n}</span>`).join('')}
+          <span class="border-4 border-dashed border-[#FF7E67] px-4 py-2 rounded-2xl text-[#FF7E67]">?</span>
+        </div>
+        <div class="grid grid-cols-${opts.length} gap-3 w-full max-w-md">
+          ${opts.map(o => `<button onclick="window._npt(${o},${ans})" class="btn-bubbly btn-purple text-white text-3xl font-bold py-5 rounded-3xl">${o}</button>`).join('')}
+        </div>`;
+      window._npt = (o, a) => o === a ? handleWin(`Yes! ${a} is next!`) : handleWrong(`Count up by ${step}!`);
+    }
+
+    /* ============================================================
+       6. INITIALIZATION
        ============================================================ */
     window.onload = function () {
-      document.getElementById('home-bibi-wrap').innerHTML = getBibiSVG('w-36 h-36 sm:w-44 sm:h-44', true);
-      showScreen('screen-home');
+      document.getElementById('home-bibi-wrap').innerHTML = getBibiSVG('w-24 h-24 sm:w-28 sm:h-28', true);
+      saveStats();
+      renderHomeGrid();
     };
   </script>
 </body>
