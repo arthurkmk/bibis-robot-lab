@@ -120,6 +120,13 @@
     </div>
 
     <div class="flex items-center gap-2 sm:gap-3">
+      <!-- Stars Badge -->
+      <button onclick="openCustomModal()" class="btn-bubbly btn-purple text-white font-bold text-base sm:text-lg px-3.5 py-2.5 rounded-2xl flex items-center gap-1.5" title="Customize Bibi">
+        <span class="text-xl">🎨</span>
+        <span class="hidden sm:inline">Bibi</span>
+        <span class="bg-white/25 px-2 py-0.5 rounded-full text-sm">⭐ <span id="header-stars">5</span></span>
+      </button>
+
       <!-- IQ / Brain Power Badge -->
       <button onclick="openIQModal()" class="btn-bubbly btn-sunny text-[#3D344A] font-bold text-base sm:text-lg px-4 py-2.5 rounded-2xl flex items-center gap-2" title="View Brain Power & IQ Report">
         <span class="text-xl">🧠</span>
@@ -196,6 +203,46 @@
     </section>
 
   </main>
+
+  <!-- ==================== CUSTOMIZE BIBI MODAL ==================== -->
+  <div id="custom-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
+    <div class="bg-[#FFFBF2] border-4 border-[#9B7EDE] rounded-[2rem] max-w-lg w-full p-6 shadow-2xl flex flex-col gap-4 animate-pop-in max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <h2 class="text-2xl sm:text-3xl font-bold text-[#3D344A] flex items-center gap-2">
+          <span>🎨</span> Customize Bibi
+        </h2>
+        <div class="flex items-center gap-2">
+          <span class="bg-[#FFD166] text-[#3D344A] font-bold px-3 py-1 rounded-full text-base">⭐ <span id="custom-stars">5</span></span>
+          <button onclick="closeCustomModal()" class="btn-bubbly btn-coral text-white font-bold w-10 h-10 rounded-full text-xl flex items-center justify-center">✕</button>
+        </div>
+      </div>
+
+      <!-- Live Preview -->
+      <div class="bg-white border-4 border-[#E2D9C8] rounded-3xl p-4 flex items-center justify-center">
+        <div id="custom-bibi-preview"></div>
+      </div>
+
+      <!-- Colors -->
+      <div>
+        <div class="font-bold text-sm text-[#8A7D9B] uppercase tracking-wider mb-2">Bibi's Color (Free!)</div>
+        <div id="custom-colors" class="flex flex-wrap gap-2"></div>
+      </div>
+
+      <!-- Hats -->
+      <div>
+        <div class="font-bold text-sm text-[#8A7D9B] uppercase tracking-wider mb-2">Hats &amp; Helmets</div>
+        <div id="custom-hats" class="grid grid-cols-3 gap-2"></div>
+      </div>
+
+      <!-- Glasses -->
+      <div>
+        <div class="font-bold text-sm text-[#8A7D9B] uppercase tracking-wider mb-2">Cool Glasses</div>
+        <div id="custom-glasses" class="grid grid-cols-3 gap-2"></div>
+      </div>
+
+      <button onclick="closeCustomModal()" class="btn-bubbly btn-mint text-white font-bold py-3 rounded-2xl text-xl w-full">Done! Let's Play!</button>
+    </div>
+  </div>
 
   <!-- ==================== IQ & CAPABILITY REPORT MODAL ==================== -->
   <div id="iq-modal" class="hidden fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4">
@@ -314,22 +361,150 @@
     }
 
     /* ============================================================
-       2. BIBI SVG & CONFETTI
+       2. BIBI SVG, CUSTOMIZATION & CONFETTI
        ============================================================ */
+    const BIBI_COLORS = [
+      { id: 'sky', hex: '#4EA8DE', name: 'Sky' },
+      { id: 'coral', hex: '#FF7E67', name: 'Coral' },
+      { id: 'mint', hex: '#52B788', name: 'Mint' },
+      { id: 'sunny', hex: '#FFD166', name: 'Sunny' },
+      { id: 'purple', hex: '#9B7EDE', name: 'Purple' }
+    ];
+    const BIBI_HATS = [
+      { id: 'none', label: 'No Hat', icon: '🚫', cost: 0 },
+      { id: 'crown', label: 'Crown', icon: '👑', cost: 2 },
+      { id: 'bow', label: 'Bow', icon: '🎀', cost: 2 },
+      { id: 'cap', label: 'Grad Cap', icon: '🎓', cost: 3 },
+      { id: 'astro', label: 'Helmet', icon: '🚀', cost: 5 }
+    ];
+    const BIBI_GLASSES = [
+      { id: 'none', label: 'None', icon: '🚫', cost: 0 },
+      { id: 'shades', label: 'Shades', icon: '😎', cost: 2 },
+      { id: 'smart', label: 'Smart', icon: '🤓', cost: 3 },
+      { id: 'star', label: 'Starry', icon: '⭐', cost: 4 }
+    ];
+
+    let bibiCustom = JSON.parse(localStorage.getItem('bibi_custom') || 'null') || {
+      stars: 5,
+      color: '#4EA8DE',
+      hat: 'none',
+      glasses: 'none',
+      unlockedHats: ['none'],
+      unlockedGlasses: ['none']
+    };
+
+    function saveCustom() {
+      localStorage.setItem('bibi_custom', JSON.stringify(bibiCustom));
+      document.getElementById('header-stars').textContent = bibiCustom.stars;
+      const cs = document.getElementById('custom-stars');
+      if (cs) cs.textContent = bibiCustom.stars;
+      const homeWrap = document.getElementById('home-bibi-wrap');
+      if (homeWrap) homeWrap.innerHTML = getBibiSVG('w-24 h-24 sm:w-28 sm:h-28', true);
+      const gameWrap = document.getElementById('game-bibi-wrap');
+      if (gameWrap && !document.getElementById('screen-game').classList.contains('hidden')) {
+        gameWrap.innerHTML = getBibiSVG('w-full h-full');
+      }
+    }
+
+    function openCustomModal() {
+      playPop(580);
+      renderCustomModal();
+      document.getElementById('custom-modal').classList.remove('hidden');
+    }
+
+    function closeCustomModal() {
+      playPop(440);
+      document.getElementById('custom-modal').classList.add('hidden');
+    }
+
+    function renderCustomModal() {
+      document.getElementById('custom-stars').textContent = bibiCustom.stars;
+      document.getElementById('custom-bibi-preview').innerHTML = getBibiSVG('w-32 h-32', true);
+
+      document.getElementById('custom-colors').innerHTML = BIBI_COLORS.map(c => `
+        <button onclick="pickBibiColor('${c.hex}')" class="btn-bubbly w-11 h-11 rounded-full border-4 ${bibiCustom.color === c.hex ? 'border-[#3D344A] scale-110' : 'border-white'}" style="background:${c.hex}" title="${c.name}"></button>
+      `).join('');
+
+      document.getElementById('custom-hats').innerHTML = BIBI_HATS.map(h => {
+        const unlocked = bibiCustom.unlockedHats.includes(h.id);
+        const equipped = bibiCustom.hat === h.id;
+        return `<button onclick="pickBibiHat('${h.id}', ${h.cost})" class="btn-bubbly ${equipped ? 'btn-mint text-white' : 'btn-white border-2 border-[#E2D9C8]'} rounded-2xl p-2 flex flex-col items-center text-sm font-bold">
+          <span class="text-2xl">${h.icon}</span><span>${h.label}</span>
+          <span class="text-xs opacity-80">${equipped ? 'Equipped' : unlocked ? 'Owned' : `⭐ ${h.cost}`}</span>
+        </button>`;
+      }).join('');
+
+      document.getElementById('custom-glasses').innerHTML = BIBI_GLASSES.map(g => {
+        const unlocked = bibiCustom.unlockedGlasses.includes(g.id);
+        const equipped = bibiCustom.glasses === g.id;
+        return `<button onclick="pickBibiGlasses('${g.id}', ${g.cost})" class="btn-bubbly ${equipped ? 'btn-sky text-white' : 'btn-white border-2 border-[#E2D9C8]'} rounded-2xl p-2 flex flex-col items-center text-sm font-bold">
+          <span class="text-2xl">${g.icon}</span><span>${g.label}</span>
+          <span class="text-xs opacity-80">${equipped ? 'Equipped' : unlocked ? 'Owned' : `⭐ ${g.cost}`}</span>
+        </button>`;
+      }).join('');
+    }
+
+    function pickBibiColor(hex) {
+      playPop(600);
+      bibiCustom.color = hex;
+      saveCustom();
+      renderCustomModal();
+    }
+
+    function pickBibiHat(id, cost) {
+      if (!bibiCustom.unlockedHats.includes(id)) {
+        if (bibiCustom.stars < cost) { playBoing(); speak(`You need ${cost} stars!`); return; }
+        bibiCustom.stars -= cost;
+        bibiCustom.unlockedHats.push(id);
+        playCelebrate();
+      } else {
+        playPop(600);
+      }
+      bibiCustom.hat = id;
+      saveCustom();
+      renderCustomModal();
+    }
+
+    function pickBibiGlasses(id, cost) {
+      if (!bibiCustom.unlockedGlasses.includes(id)) {
+        if (bibiCustom.stars < cost) { playBoing(); speak(`You need ${cost} stars!`); return; }
+        bibiCustom.stars -= cost;
+        bibiCustom.unlockedGlasses.push(id);
+        playCelebrate();
+      } else {
+        playPop(600);
+      }
+      bibiCustom.glasses = id;
+      saveCustom();
+      renderCustomModal();
+    }
+
     function getBibiSVG(sizeClass = 'w-28 h-28', waving = false) {
+      const c = bibiCustom.color || '#4EA8DE';
+      let hatSVG = '';
+      if (bibiCustom.hat === 'crown') hatSVG = `<polygon points="44,24 52,8 70,18 88,8 96,24" fill="#FFD166" stroke="#5C5470" stroke-width="3" stroke-linejoin="round"/>`;
+      if (bibiCustom.hat === 'bow') hatSVG = `<g transform="translate(86,18)"><circle cx="0" cy="0" r="6" fill="#FF7E67" stroke="#5C5470" stroke-width="2.5"/><polygon points="-4,0 -16,-9 -16,9" fill="#FF7E67" stroke="#5C5470" stroke-width="2.5"/><polygon points="4,0 16,-9 16,9" fill="#FF7E67" stroke="#5C5470" stroke-width="2.5"/></g>`;
+      if (bibiCustom.hat === 'cap') hatSVG = `<polygon points="36,22 70,10 104,22 70,32" fill="#3D344A" stroke="#5C5470" stroke-width="2.5"/><line x1="96" y1="22" x2="96" y2="36" stroke="#FFD166" stroke-width="3"/>`;
+      if (bibiCustom.hat === 'astro') hatSVG = `<circle cx="70" cy="54" r="46" fill="rgba(255,255,255,0.22)" stroke="#A2D2FF" stroke-width="4"/>`;
+
+      let glassesSVG = '';
+      if (bibiCustom.glasses === 'shades') glassesSVG = `<rect x="42" y="45" width="24" height="14" rx="4" fill="#3D344A"/><rect x="74" y="45" width="24" height="14" rx="4" fill="#3D344A"/><line x1="66" y1="50" x2="74" y2="50" stroke="#3D344A" stroke-width="3"/>`;
+      if (bibiCustom.glasses === 'smart') glassesSVG = `<circle cx="55" cy="52" r="10" fill="none" stroke="#3D344A" stroke-width="3"/><circle cx="85" cy="52" r="10" fill="none" stroke="#3D344A" stroke-width="3"/><line x1="65" y1="52" x2="75" y2="52" stroke="#3D344A" stroke-width="3"/>`;
+      if (bibiCustom.glasses === 'star') glassesSVG = `<text x="43" y="59" font-size="18">⭐</text><text x="73" y="59" font-size="18">⭐</text>`;
+
       return `
         <svg viewBox="0 0 140 140" class="${sizeClass} animate-bibi-idle drop-shadow-md" xmlns="http://www.w3.org/2000/svg">
           <line x1="70" y1="26" x2="70" y2="12" stroke="#5C5470" stroke-width="5" stroke-linecap="round"/>
           <circle cx="70" cy="10" r="8" fill="#FFD166" stroke="#5C5470" stroke-width="3"/>
-          <path d="M 28 84 Q 12 90 16 106" fill="none" stroke="#4EA8DE" stroke-width="11" stroke-linecap="round"/>
+          <path d="M 28 84 Q 12 90 16 106" fill="none" stroke="${c}" stroke-width="11" stroke-linecap="round"/>
           <g class="${waving ? 'animate-bibi-wave' : ''}">
-            <path d="M 112 84 Q 128 72 124 56" fill="none" stroke="#4EA8DE" stroke-width="11" stroke-linecap="round"/>
+            <path d="M 112 84 Q 128 72 124 56" fill="none" stroke="${c}" stroke-width="11" stroke-linecap="round"/>
           </g>
           <rect x="44" y="114" width="18" height="14" rx="7" fill="#FF7E67" stroke="#5C5470" stroke-width="3"/>
           <rect x="78" y="114" width="18" height="14" rx="7" fill="#FF7E67" stroke="#5C5470" stroke-width="3"/>
           <rect x="34" y="76" width="72" height="44" rx="20" fill="#52B788" stroke="#5C5470" stroke-width="4"/>
           <path d="M70 105 C70 105 56 96 56 89 C56 85 60 82 64 84 C67 85 70 89 70 89 C70 89 73 85 76 84 C80 82 84 85 84 89 C84 96 70 105 70 105 Z" fill="#FF7E67"/>
-          <rect x="28" y="24" width="84" height="60" rx="26" fill="#4EA8DE" stroke="#5C5470" stroke-width="4"/>
+          <rect x="28" y="24" width="84" height="60" rx="26" fill="${c}" stroke="#5C5470" stroke-width="4"/>
           <rect x="38" y="34" width="64" height="40" rx="16" fill="#FFFBF2"/>
           <g class="animate-bibi-eye">
             <circle cx="55" cy="52" r="6.5" fill="#3D344A"/><circle cx="57" cy="49.5" r="2.2" fill="#FFFFFF"/>
@@ -338,6 +513,8 @@
           <circle cx="46" cy="60" r="4.5" fill="#FFAD9F" opacity="0.8"/>
           <circle cx="94" cy="60" r="4.5" fill="#FFAD9F" opacity="0.8"/>
           <path d="M 61 60 Q 70 69 79 60" fill="none" stroke="#3D344A" stroke-width="3.5" stroke-linecap="round"/>
+          ${glassesSVG}
+          ${hatSVG}
         </svg>`;
     }
 
@@ -428,6 +605,8 @@
       stats.iq = Math.min(200, stats.iq + iqGain);
       stats.solved++;
       saveStats();
+      bibiCustom.stars += (difficultyIdx + 1);
+      saveCustom();
     }
 
     function getIQRank(iq) {
@@ -1237,7 +1416,7 @@
        6. INITIALIZATION
        ============================================================ */
     window.onload = function () {
-      document.getElementById('home-bibi-wrap').innerHTML = getBibiSVG('w-24 h-24 sm:w-28 sm:h-28', true);
+      saveCustom();
       saveStats();
       renderHomeGrid();
     };
