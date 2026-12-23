@@ -167,7 +167,7 @@
         <div class="text-center sm:text-left flex-1">
           <h1 class="text-2xl sm:text-4xl font-bold text-[#3D344A]">Bibi's Robot Lab</h1>
           <p class="text-base sm:text-xl text-[#6E627D] font-semibold mt-1">
-            24 Brain Games! Go from <span class="text-[#52B788]">Easy</span> → <span class="text-[#4EA8DE]">Intermediate</span> → <span class="text-[#9B7EDE]">Advanced</span>!
+            34 Brain Games! Go from <span class="text-[#52B788]">Easy</span> → <span class="text-[#4EA8DE]">Intermediate</span> → <span class="text-[#9B7EDE]">Advanced</span>!
           </p>
         </div>
       </div>
@@ -199,7 +199,7 @@
 
       <!-- Category Filter Pills -->
       <div class="flex flex-wrap items-center justify-center gap-2 w-full">
-        <button onclick="filterGames('all')" id="filter-all" class="btn-bubbly btn-coral text-white font-bold px-4 py-2 rounded-full text-sm sm:text-base">All (24)</button>
+        <button onclick="filterGames('all')" id="filter-all" class="btn-bubbly btn-coral text-white font-bold px-4 py-2 rounded-full text-sm sm:text-base">All (34)</button>
         <button onclick="filterGames('logic')" id="filter-logic" class="btn-bubbly btn-white text-[#3D344A] font-bold px-4 py-2 rounded-full text-sm sm:text-base border-2 border-[#EFE6D5]">🧩 Logic</button>
         <button onclick="filterGames('math')" id="filter-math" class="btn-bubbly btn-white text-[#3D344A] font-bold px-4 py-2 rounded-full text-sm sm:text-base border-2 border-[#EFE6D5]">🔢 Math</button>
         <button onclick="filterGames('language')" id="filter-language" class="btn-bubbly btn-white text-[#3D344A] font-bold px-4 py-2 rounded-full text-sm sm:text-base border-2 border-[#EFE6D5]">📖 Language</button>
@@ -1063,7 +1063,17 @@
       { id: 'scramble', title: 'Word Scramble', icon: '🧩', cat: 'language', color: 'btn-coral text-white', desc: 'Unscramble!' },
       { id: 'spotdiff', title: 'Spot Difference', icon: '🔍', cat: 'memory', color: 'btn-sunny text-[#3D344A]', desc: 'Find the imposter!' },
       { id: 'numpat', title: 'Number Jump', icon: '🐸', cat: 'math', color: 'btn-sky text-white', desc: 'Skip counting!' },
-      { id: 'detective', title: 'Story Detective', icon: '🕵️', cat: 'logic', color: 'btn-purple text-white', desc: 'Read & solve!' }
+      { id: 'detective', title: 'Story Detective', icon: '🕵️', cat: 'logic', color: 'btn-purple text-white', desc: 'Read & solve!' },
+      { id: 'truefalse', title: 'True or False', icon: '✅', cat: 'logic', color: 'btn-mint text-white', desc: 'Fact or fib?' },
+      { id: 'cause', title: 'What Happens?', icon: '💡', cat: 'logic', color: 'btn-sunny text-[#3D344A]', desc: 'Cause & effect!' },
+      { id: 'doubles', title: 'Double It!', icon: '✌️', cat: 'math', color: 'btn-coral text-white', desc: '2x numbers!' },
+      { id: 'coins', title: 'Coin Counter', icon: '🪙', cat: 'math', color: 'btn-sunny text-[#3D344A]', desc: 'Count money!' },
+      { id: 'opposite', title: 'Opposites', icon: '🔄', cat: 'language', color: 'btn-sky text-white', desc: 'Opposite words!' },
+      { id: 'plural', title: 'One or Many?', icon: '📚', cat: 'language', color: 'btn-purple text-white', desc: 'Singular/Plural!' },
+      { id: 'emojiorder', title: 'Memory Order', icon: '🧠', cat: 'memory', color: 'btn-mint text-white', desc: 'Tap in order!' },
+      { id: 'missingitem', title: 'Magic Hat', icon: '🎩', cat: 'memory', color: 'btn-coral text-white', desc: 'What vanished?' },
+      { id: 'rotate', title: 'Which Way?', icon: '🧭', cat: 'patterns', color: 'btn-sky text-white', desc: 'Directions!' },
+      { id: 'gridcopy', title: 'Copy the Grid', icon: '🟩', cat: 'patterns', color: 'btn-purple text-white', desc: 'Match the grid!' }
     ];
 
     let currentFilter = 'all';
@@ -1200,7 +1210,10 @@
         shape: runShape, add: runAdd, simon: runSimon, animal: runAnimal,
         compare: runCompare, mirror: runMirror, missing: runMissing, order: runOrder,
         shadow: runShadow, sub: runSub, colormix: runColorMix, clock: runClock,
-        scramble: runScramble, spotdiff: runSpotDiff, numpat: runNumPat, detective: runDetective
+        scramble: runScramble, spotdiff: runSpotDiff, numpat: runNumPat, detective: runDetective,
+        truefalse: runTrueFalse, cause: runCause, doubles: runDoubles, coins: runCoins,
+        opposite: runOpposite, plural: runPlural, emojiorder: runEmojiOrder, missingitem: runMissingItem,
+        rotate: runRotate, gridcopy: runGridCopy
       };
       runners[currentGame.id]();
     }
@@ -1856,6 +1869,209 @@
           ${shuffle(item.opts).map(o => `<button onclick="window._det('${o.replace(/'/g, "\\'")}','${item.ans.replace(/'/g, "\\'")}')" class="btn-bubbly btn-sky text-white text-xl font-bold py-4 px-4 rounded-2xl">${o}</button>`).join('')}
         </div>`;
       window._det = (o, a) => o === a ? handleWin(`Case solved! "${a}" is right!`) : handleWrong("Read the clue sentence again!");
+    }
+
+    /* --- 25. TRUE OR FALSE (LOGIC) --- */
+    function runTrueFalse() {
+      const bank = [
+        { q: 'Ice cream is hot. 🍦', ans: false },
+        { q: 'A triangle has 3 sides. 🔺', ans: true },
+        { q: 'Fish can breathe underwater. 🐟', ans: true }
+      ];
+      const s = bank[currentDiff];
+      setMsg(s.q);
+      document.getElementById('game-stage').innerHTML = `
+        <div class="bg-white border-4 border-[#52B788] rounded-3xl p-6 text-2xl sm:text-3xl font-bold text-center">${s.q}</div>
+        <div class="grid grid-cols-2 gap-4 w-full max-w-md">
+          <button onclick="window._tf(true,${s.ans})" class="btn-bubbly btn-mint text-white text-2xl font-bold py-6 rounded-3xl">✅ TRUE</button>
+          <button onclick="window._tf(false,${s.ans})" class="btn-bubbly btn-coral text-white text-2xl font-bold py-6 rounded-3xl">❌ FALSE</button>
+        </div>`;
+      window._tf = (v, a) => v === a ? handleWin("Smart thinking!") : handleWrong("Think again!");
+    }
+
+    /* --- 26. WHAT HAPPENS NEXT? (LOGIC) --- */
+    function runCause() {
+      const bank = [
+        { q: 'You leave ice in the sun ☀️🧊', ans: 'It melts 💧', opts: ['It melts 💧', 'It freezes ❄️', 'It flies 🦋'] },
+        { q: 'You water a flower seed 🌱💧', ans: 'It grows 🌸', opts: ['It grows 🌸', 'It shrinks 🔽', 'It barks 🐶', 'It sleeps 😴'] },
+        { q: 'You drop a glass cup on stone 🥛', ans: 'It breaks 💥', opts: ['It breaks 💥', 'It bounces 🏀', 'It floats 🎈', 'It sings 🎵'] }
+      ];
+      const s = bank[currentDiff];
+      setMsg(s.q);
+      document.getElementById('game-stage').innerHTML = `
+        <div class="bg-white border-4 border-[#FFD166] rounded-3xl p-5 text-2xl font-bold text-center">${s.q}</div>
+        <div class="grid grid-cols-1 sm:grid-cols-${s.opts.length} gap-3 w-full">
+          ${shuffle(s.opts).map(o => `<button onclick="window._cau('${o}','${s.ans}')" class="btn-bubbly btn-sky text-white text-xl font-bold py-4 rounded-2xl">${o}</button>`).join('')}
+        </div>`;
+      window._cau = (o, a) => o === a ? handleWin("Great cause & effect!") : handleWrong("What would really happen?");
+    }
+
+    /* --- 27. DOUBLE IT! (MATH) --- */
+    function runDoubles() {
+      const n = currentDiff === 0 ? randInt(1, 5) : currentDiff === 1 ? randInt(6, 12) : randInt(13, 25);
+      const ans = n * 2;
+      const opts = shuffle([ans, ans + 2, Math.max(2, ans - 2), ...(currentDiff > 0 ? [n + 2] : [])]);
+      setMsg(`What is DOUBLE ${n}? (${n} + ${n})`);
+      document.getElementById('game-stage').innerHTML = `
+        <div class="bg-white border-4 border-[#FF7E67] rounded-3xl px-8 py-5 text-4xl font-bold">${n} × 2 = ?</div>
+        <div class="grid grid-cols-${opts.length} gap-3 w-full max-w-md">
+          ${opts.map(o => `<button onclick="window._dbl(${o},${ans})" class="btn-bubbly btn-sunny text-3xl font-bold py-5 rounded-3xl">${o}</button>`).join('')}
+        </div>`;
+      window._dbl = (o, a) => o === a ? handleWin(`Yes! Double ${n} is ${a}!`) : handleWrong(`Add ${n} + ${n}!`);
+    }
+
+    /* --- 28. COIN COUNTER (MATH) --- */
+    function runCoins() {
+      const coins = currentDiff === 0 ? [1, 1, 1] : currentDiff === 1 ? [5, 1, 1, 1] : [10, 5, 5, 1];
+      const ans = coins.reduce((a, b) => a + b, 0);
+      const opts = shuffle([ans, ans + 1, ans - 1, ...(currentDiff > 0 ? [ans + 5] : [])]);
+      setMsg("Count the coins! How much total?");
+      document.getElementById('game-stage').innerHTML = `
+        <div class="bg-white border-4 border-[#FFD166] rounded-3xl p-5 flex flex-wrap justify-center gap-3">
+          ${coins.map(c => `<div class="w-16 h-16 rounded-full bg-[#FFD166] border-4 border-[#E5B038] flex items-center justify-center font-bold text-2xl">${c}¢</div>`).join('')}
+        </div>
+        <div class="grid grid-cols-${opts.length} gap-3 w-full max-w-md">
+          ${opts.map(o => `<button onclick="window._coi(${o},${ans})" class="btn-bubbly btn-mint text-white text-2xl font-bold py-5 rounded-3xl">${o}¢</button>`).join('')}
+        </div>`;
+      window._coi = (o, a) => o === a ? handleWin(`Great! ${a}¢ total!`) : handleWrong("Add the coin numbers together!");
+    }
+
+    /* --- 29. OPPOSITES (LANGUAGE) --- */
+    function runOpposite() {
+      const bank = [
+        { w: 'HOT 🔥', ans: 'COLD ❄️', opts: ['COLD ❄️', 'WARM ☀️', 'BIG 🐘'] },
+        { w: 'FAST 🐆', ans: 'SLOW 🐢', opts: ['SLOW 🐢', 'QUICK ⚡', 'TALL 🦒', 'LOUD 🔊'] },
+        { w: 'EMPTY 🫙', ans: 'FULL 🍯', opts: ['FULL 🍯', 'OPEN 🚪', 'LIGHT 🪶', 'DARK 🌑'] }
+      ];
+      const s = bank[currentDiff];
+      setMsg(`What is the OPPOSITE of ${s.w}?`);
+      document.getElementById('game-stage').innerHTML = `
+        <div class="bg-white border-4 border-[#4EA8DE] rounded-3xl px-8 py-5 text-3xl font-bold">${s.w}</div>
+        <div class="grid grid-cols-1 sm:grid-cols-${s.opts.length} gap-3 w-full">
+          ${shuffle(s.opts).map(o => `<button onclick="window._opp('${o}','${s.ans}')" class="btn-bubbly btn-purple text-white text-2xl font-bold py-5 rounded-3xl">${o}</button>`).join('')}
+        </div>`;
+      window._opp = (o, a) => o === a ? handleWin(`Yes! ${a} is the opposite!`) : handleWrong("Think of the complete opposite!");
+    }
+
+    /* --- 30. ONE OR MANY? (LANGUAGE) --- */
+    function runPlural() {
+      const bank = [
+        { q: '1 Cat, 2 ___ 🐱🐱', ans: 'Cats', opts: ['Cats', 'Cat', 'Cates'] },
+        { q: '1 Box, 3 ___ 📦📦📦', ans: 'Boxes', opts: ['Boxes', 'Boxs', 'Box', 'Boxen'] },
+        { q: '1 Mouse, 2 ___ 🐭🐭', ans: 'Mice', opts: ['Mice', 'Mouses', 'Mouse', 'Mices'] }
+      ];
+      const s = bank[currentDiff];
+      setMsg(s.q);
+      document.getElementById('game-stage').innerHTML = `
+        <div class="bg-white border-4 border-[#9B7EDE] rounded-3xl px-8 py-5 text-3xl font-bold">${s.q}</div>
+        <div class="grid grid-cols-1 sm:grid-cols-${s.opts.length} gap-3 w-full">
+          ${shuffle(s.opts).map(o => `<button onclick="window._plu('${o}','${s.ans}')" class="btn-bubbly btn-sunny text-2xl font-bold py-5 rounded-3xl">${o}</button>`).join('')}
+        </div>`;
+      window._plu = (o, a) => o === a ? handleWin(`Yes! "${a}" is right!`) : handleWrong("Say it out loud!");
+    }
+
+    /* --- 31. MEMORY ORDER (MEMORY) --- */
+    function runEmojiOrder() {
+      const count = [2, 3, 4][currentDiff];
+      const seq = shuffle(['🍎', '🐶', '🚀', '⭐', '🐸', '🎈']).slice(0, count);
+      let idx = 0, hiding = false;
+      setMsg("Remember this order!");
+      document.getElementById('game-stage').innerHTML = `
+        <div id="eo-show" class="bg-white border-4 border-[#52B788] rounded-3xl p-6 flex gap-4 text-5xl">${seq.map(e => `<span>${e}</span>`).join('')}</div>
+        <div id="eo-btns" class="hidden grid grid-cols-${count} gap-3 w-full max-w-md">
+          ${shuffle(seq).map(e => `<button onclick="window._eo('${e}')" class="btn-bubbly btn-sky text-5xl py-5 rounded-3xl">${e}</button>`).join('')}
+        </div>`;
+      setTimeout(() => {
+        const sh = document.getElementById('eo-show');
+        const bt = document.getElementById('eo-btns');
+        if (sh && bt) { sh.classList.add('hidden'); bt.classList.remove('hidden'); hiding = true; setMsg("Now tap them in order!"); }
+      }, 2200);
+      window._eo = (e) => {
+        if (!hiding) return;
+        if (e === seq[idx]) {
+          playPop(600 + idx * 50);
+          idx++;
+          if (idx >= seq.length) handleWin("Awesome memory!");
+        } else {
+          handleWrong("Oops! Wrong order!");
+          idx = 0;
+        }
+      };
+    }
+
+    /* --- 32. MAGIC HAT (MEMORY) --- */
+    function runMissingItem() {
+      const count = [3, 4, 5][currentDiff];
+      const items = shuffle(['🍎', '🍌', '🍇', '🍓', '🍉', '🍍']).slice(0, count);
+      const vanished = items[randInt(0, items.length - 1)];
+      setMsg("Look closely at all the fruits!");
+      document.getElementById('game-stage').innerHTML = `
+        <div id="mh-show" class="bg-white border-4 border-[#FF7E67] rounded-3xl p-6 flex gap-4 text-5xl">${items.map(e => `<span>${e}</span>`).join('')}</div>
+        <div id="mh-q" class="hidden flex-col items-center gap-4 w-full">
+          <div class="bg-white border-4 border-[#FF7E67] rounded-3xl p-5 flex gap-3 text-4xl">
+            ${items.filter(x => x !== vanished).map(e => `<span>${e}</span>`).join('')}
+            <span>🎩</span>
+          </div>
+          <div class="grid grid-cols-${count} gap-3 w-full max-w-md">
+            ${shuffle(items).map(e => `<button onclick="window._mh('${e}','${vanished}')" class="btn-bubbly btn-sunny text-5xl py-4 rounded-3xl">${e}</button>`).join('')}
+          </div>
+        </div>`;
+      setTimeout(() => {
+        const sh = document.getElementById('mh-show'), q = document.getElementById('mh-q');
+        if (sh && q) { sh.classList.add('hidden'); q.classList.remove('hidden'); q.classList.add('flex'); setMsg("Which fruit vanished under the hat? 🎩"); }
+      }, 2200);
+      window._mh = (e, a) => e === a ? handleWin(`Yes! ${a} vanished!`) : handleWrong("Think back to what was there!");
+    }
+
+    /* --- 33. WHICH WAY? (PATTERNS) --- */
+    function runRotate() {
+      const bank = [
+        { q: 'Which arrow points UP?', ans: '⬆️', opts: ['⬆️', '⬇️', '⬅️'] },
+        { q: 'Which arrow points RIGHT?', ans: '➡️', opts: ['➡️', '⬅️', '⬆️', '⬇️'] },
+        { q: 'Turn ⬆️ right once. Which way?', ans: '➡️', opts: ['➡️', '⬅️', '⬇️', '⬆️'] }
+      ];
+      const s = bank[currentDiff];
+      setMsg(s.q);
+      document.getElementById('game-stage').innerHTML = `
+        <div class="grid grid-cols-${s.opts.length} gap-3 w-full max-w-lg">
+          ${shuffle(s.opts).map(o => `<button onclick="window._rot('${o}','${s.ans}')" class="btn-bubbly btn-sky text-5xl py-6 rounded-3xl">${o}</button>`).join('')}
+        </div>`;
+      window._rot = (o, a) => o === a ? handleWin("Great direction sense!") : handleWrong("Check the arrow direction!");
+    }
+
+    /* --- 34. COPY THE GRID (PATTERNS) --- */
+    function runGridCopy() {
+      const size = currentDiff === 2 ? 3 : 2;
+      const total = size * size;
+      const target = Array.from({ length: total }, () => Math.random() > 0.45 ? 1 : 0);
+      if (!target.includes(1)) target[0] = 1;
+      const user = Array(total).fill(0);
+
+      function draw() {
+        document.getElementById('game-stage').innerHTML = `
+          <div class="flex flex-col sm:flex-row items-center gap-6">
+            <div class="text-center">
+              <div class="font-bold text-sm text-[#8A7D9B] mb-1">Bibi's Grid</div>
+              <div class="grid grid-cols-${size} gap-1.5 bg-white p-3 rounded-2xl border-4 border-[#9B7EDE]">
+                ${target.map(v => `<div class="w-10 h-10 rounded-lg ${v ? 'bg-[#9B7EDE]' : 'bg-[#F2ECE1]'}"></div>`).join('')}
+              </div>
+            </div>
+            <div class="text-center">
+              <div class="font-bold text-sm text-[#8A7D9B] mb-1">Your Grid (Tap!)</div>
+              <div class="grid grid-cols-${size} gap-1.5 bg-white p-3 rounded-2xl border-4 border-[#52B788]">
+                ${user.map((v, i) => `<button onclick="window._gc(${i})" class="w-12 h-12 rounded-lg ${v ? 'bg-[#52B788]' : 'bg-[#F2ECE1]'}"></button>`).join('')}
+              </div>
+            </div>
+          </div>`;
+      }
+      setMsg("Tap squares to copy Bibi's grid!");
+      draw();
+      window._gc = (i) => {
+        playPop(560);
+        user[i] = user[i] ? 0 : 1;
+        draw();
+        if (user.every((v, idx) => v === target[idx])) handleWin("Perfect grid copy!");
+      };
     }
 
     /* ============================================================
